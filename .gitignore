@@ -1,0 +1,38 @@
+# Node.js dependencies
+/node_modules
+
+# Build artifacts
+/dist
+/out
+/build
+
+# Electron specific
+# Compiled Electron app packages
+*.asar
+*.app
+*.exe
+*.dmg
+*.deb
+*.rpm
+# Temp files created during packaging
+temp/
+release/
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS/Editor specific files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dotenv files (if used for environment variables)
+.env
+.env.*
+
+# Private configuration files
+config.json.local
