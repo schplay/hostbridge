@@ -1,0 +1,15 @@
+{
+  "name": "dual-livestream-chat",
+  "version": "1.0.0",
+  "description": "Monitor YouTube and Facebook livestreams with chat in one window",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": ["livestream", "chat", "youtube", "facebook"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

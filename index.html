@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual Livestream Chat Monitor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: 100vh;
+      gap: 2px;
+      background: #000;
+    }
+
+    .quadrant {
+      background: #2a2a2a;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .quadrant-header {
+      background: #333;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #444;
+      flex-shrink: 0;
+    }
+
+    .platform-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #666;
+    }
+
+    .status-indicator.live {
+      background: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+      animation: pulse 2s infinite;
+    }
+
+    .status-indicator.offline {
+      background: #666;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .viewer-count {
+      font-size: 12px;
+      color: #aaa;
+      margin-left: 8px;
+    }
+
+    .btn {
+      background: #444;
+      border: none;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .btn:hover {
+      background: #555;
+    }
+
+    .btn:active {
+      background: #333;
+    }
+
+    .btn:disabled {
+      background: #333;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+    }
+
+    .btn-primary:hover {
+      background: #1557b0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .content-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .banner-message {
+      background: #ff9800;
+      color: #000;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .banner-message.error {
+      background: #f44336;
+      color: #fff;
+    }
+
+    .banner-message.info {
+      background: #2196f3;
+      color: #fff;
+    }
+
+    .banner-message.show {
+      display: block;
+    }
+
+    webview {
+      flex: 1;
+      background: #1a1a1a;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spinner {
+      border: 3px solid #444;
+      border-top: 3px solid #fff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+    }
+
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26, 26, 26, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    .loading-overlay.hidden {
+      display: none;
+    }
+
+    .loading-text {
+      color: #aaa;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- YouTube Video -->
+    <div class="quadrant" id="yt-video-quadrant">
+      <div class="quadrant-header">
+        <div class="platform-name">
+          <span class="status-indicator" id="yt-status"></span>
+          <span>YouTube Video</span>
+        </div>
+        <div class="header-controls">
+          <span class="status-text" id="yt-video-status">Initializing...</span>
+          <span class="viewer-count" id="yt-viewers"></span>
+          <button class="btn" id="yt-login-btn" onclick="loginYouTube()" style="display:none;">Login</button>
+          <button class="btn" id="yt-detect-btn" onclick="detectYouTubeStream()" disabled>Detect Stream</button>
+        </div>
+      </div>
+      <div class="content-wrapper">
+        <div class="banner-message" id="yt-banner"></div>
+        <div class="loading-overlay" id="yt-loading">
+          <div class="spinner"></div>
+          <div class="loading-text">Checking login status...</div>
+        </div>
+        <webview id="yt-video" src="https://studio.youtube.com/"></webview>
+      </div>
+    </div>
+
+    <!-- Facebook Video -->
+    <div class="quadrant" id="fb-video-quadrant">
+      <div class="quadrant-header">
+        <div class="platform-name">
+          <span class="status-indicator" id="fb-status"></span>
+          <span>Facebook Video</span>
+        </div>
+        <div class="header-controls">
+          <span class="status-text" id="fb-video-status">Initializing...</span>
+          <span class="viewer-count" id="fb-viewers"></span>
+          <button class="btn" id="fb-login-btn" onclick="loginFacebook()" style="display:none;">Login</button>
+          <button class="btn" id="fb-detect-btn" onclick="detectFacebookStream()" disabled>Detect Stream</button>
+        </div>
+      </div>
+      <div class="content-wrapper">
+        <div class="banner-message" id="fb-banner"></div>
+        <div class="loading-overlay" id="fb-loading">
+          <div class="spinner"></div>
+          <div class="loading-text">Checking login status...</div>
+        </div>
+        <webview id="fb-video" src="https://business.facebook.com/creatorstudio/"></webview>
+      </div>
+    </div>
+
+    <!-- YouTube Chat -->
+    <div class="quadrant" id="yt-chat-quadrant">
+      <div class="quadrant-header">
+        <div class="platform-name">
+          <span>YouTube Chat</span>
+        </div>
+        <span class="status-text" id="yt-chat-status">Waiting for stream...</span>
+      </div>
+      <div class="content-wrapper">
+        <div class="banner-message info" id="yt-chat-banner">Chat will load once stream is detected</div>
+        <webview id="yt-chat" style="display:none;"></webview>
+      </div>
+    </div>
+
+    <!-- Facebook Chat -->
+    <div class="quadrant" id="fb-chat-quadrant">
+      <div class="quadrant-header">
+        <div class="platform-name">
+          <span>Facebook Comments</span>
+        </div>
+        <span class="status-text" id="fb-chat-status">Waiting for stream...</span>
+      </div>
+      <div class="content-wrapper">
+        <div class="banner-message info" id="fb-chat-banner">Comments will load once stream is detected</div>
+        <webview id="fb-chat" style="display:none;"></webview>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    const state = {
+      youtube: {
+        videoId: null,
+        isLive: false,
+        viewers: 0,
+        detecting: false,
+        loggedIn: false,
+        initialized: false
+      },
+      facebook: {
+        videoId: null,
+        isLive: false,
+        viewers: 0,
+        detecting: false,
+        loggedIn: false,
+        initialized: false
+      },
+      autoRefreshTimers: {
+        youtube: null,
+        facebook: null
+      },
+      autoRefreshInterval: 15000
+    };
+
+    // Get all elements
+    const elements = {
+      ytVideo: document.getElementById('yt-video'),
+      ytChat: document.getElementById('yt-chat'),
+      fbVideo: document.getElementById('fb-video'),
+      fbChat: document.getElementById('fb-chat'),
+      ytLoading: document.getElementById('yt-loading'),
+      fbLoading: document.getElementById('fb-loading'),
+      ytBanner: document.getElementById('yt-banner'),
+      fbBanner: document.getElementById('fb-banner'),
+      ytChatBanner: document.getElementById('yt-chat-banner'),
+      fbChatBanner: document.getElementById('fb-chat-banner'),
+      ytStatus: document.getElementById('yt-status'),
+      fbStatus: document.getElementById('fb-status'),
+      ytVideoStatus: document.getElementById('yt-video-status'),
+      fbVideoStatus: document.getElementById('fb-video-status'),
+      ytChatStatus: document.getElementById('yt-chat-status'),
+      fbChatStatus: document.getElementById('fb-chat-status'),
+      ytViewers: document.getElementById('yt-viewers'),
+      fbViewers: document.getElementById('fb-viewers'),
+      ytDetectBtn: document.getElementById('yt-detect-btn'),
+      fbDetectBtn: document.getElementById('fb-detect-btn'),
+      ytLoginBtn: document.getElementById('yt-login-btn'),
+      fbLoginBtn: document.getElementById('fb-login-btn')
+    };
+
+    // Show banner message
+    function showBanner(platform, message, type = 'info') {
+      const banner = platform === 'youtube' ? elements.ytBanner : elements.fbBanner;
+      banner.textContent = message;
+      banner.className = `banner-message ${type} show`;
+    }
+
+    function hideBanner(platform) {
+      const banner = platform === 'youtube' ? elements.ytBanner : elements.fbBanner;
+      banner.classList.remove('show');
+    }
+
+    // Login functions
+    function loginYouTube() {
+      elements.ytVideo.src = 'https://accounts.google.com/';
+      elements.ytLoginBtn.style.display = 'none';
+      elements.ytVideoStatus.textContent = 'Logging in...';
+      hideBanner('youtube');
+      
+      // After login redirect, check status again
+      setTimeout(() => {
+        elements.ytVideo.src = 'https://studio.youtube.com/';
+        setTimeout(checkYouTubeLogin, 3000);
+      }, 5000);
+    }
+
+    function loginFacebook() {
+      elements.fbVideo.src = 'https://www.facebook.com/login/';
+      elements.fbLoginBtn.style.display = 'none';
+      elements.fbVideoStatus.textContent = 'Logging in...';
+      hideBanner('facebook');
+      
+      setTimeout(() => {
+        elements.fbVideo.src = 'https://business.facebook.com/creatorstudio/';
+        setTimeout(checkFacebookLogin, 3000);
+      }, 5000);
+    }
+
+    // Check login status
+    async function checkYouTubeLogin() {
+      try {
+        const result = await elements.ytVideo.executeJavaScript(`
+          (function() {
+            try {
+              const url = window.location.href;
+              const html = document.body.innerHTML;
+              
+              // Check if we're on YouTube Studio and logged in
+              const isStudio = url.includes('studio.youtube.com');
+              const hasSignIn = html.includes('Sign in') || html.includes('sign in');
+              const hasChannel = html.includes('channel') || html.includes('Channel');
+              
+              // More reliable login check
+              const loggedIn = isStudio && hasChannel && !hasSignIn;
+              
+              return { loggedIn, url };
+            } catch (e) {
+              return { loggedIn: false, error: e.message };
+            }
+          })()
+        `);
+
+        state.youtube.loggedIn = result.loggedIn;
+        state.youtube.initialized = true;
+        elements.ytLoading.classList.add('hidden');
+
+        if (result.loggedIn) {
+          elements.ytVideoStatus.textContent = 'Logged in - Ready';
+          elements.ytDetectBtn.disabled = false;
+          elements.ytLoginBtn.style.display = 'none';
+          hideBanner('youtube');
+          
+          // Auto-detect stream
+          setTimeout(() => detectYouTubeStream(), 500);
+        } else {
+          elements.ytVideoStatus.textContent = 'Login required';
+          elements.ytDetectBtn.disabled = true;
+          elements.ytLoginBtn.style.display = 'inline-block';
+          showBanner('youtube', 'Please log in to YouTube Studio to continue', 'info');
+        }
+      } catch (error) {
+        console.error('YouTube login check error:', error);
+        elements.ytVideoStatus.textContent = 'Check failed';
+        elements.ytLoading.classList.add('hidden');
+      }
+    }
+
+    async function checkFacebookLogin() {
+      try {
+        const result = await elements.fbVideo.executeJavaScript(`
+          (function() {
+            try {
+              const url = window.location.href;
+              const html = document.body.innerHTML;
+              
+              const isCreatorStudio = url.includes('business.facebook.com/creatorstudio');
+              const hasLogin = html.includes('Log Into Facebook') || html.includes('Log in');
+              
+              const loggedIn = isCreatorStudio && !hasLogin;
+              
+              return { loggedIn, url };
+            } catch (e) {
+              return { loggedIn: false, error: e.message };
+            }
+          })()
+        `);
+
+        state.facebook.loggedIn = result.loggedIn;
+        state.facebook.initialized = true;
+        elements.fbLoading.classList.add('hidden');
+
+        if (result.loggedIn) {
+          elements.fbVideoStatus.textContent = 'Logged in - Ready';
+          elements.fbDetectBtn.disabled = false;
+          elements.fbLoginBtn.style.display = 'none';
+          hideBanner('facebook');
+          
+          // Auto-detect stream
+          setTimeout(() => detectFacebookStream(), 500);
+        } else {
+          elements.fbVideoStatus.textContent = 'Login required';
+          elements.fbDetectBtn.disabled = true;
+          elements.fbLoginBtn.style.display = 'inline-block';
+          showBanner('facebook', 'Please log in to Facebook Creator Studio to continue', 'info');
+        }
+      } catch (error) {
+        console.error('Facebook login check error:', error);
+        elements.fbVideoStatus.textContent = 'Check failed';
+        elements.fbLoading.classList.add('hidden');
+      }
+    }
+
+    // YouTube stream detection
+    async function detectYouTubeStream() {
+      if (state.youtube.detecting) return;
+      
+      state.youtube.detecting = true;
+      elements.ytDetectBtn.disabled = true;
+      elements.ytVideoStatus.textContent = 'Detecting...';
+      showBanner('youtube', 'Searching for active or recent livestream...', 'info');
+
+      if (state.autoRefreshTimers.youtube) {
+        clearTimeout(state.autoRefreshTimers.youtube);
+        state.autoRefreshTimers.youtube = null;
+      }
+
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        const result = await elements.ytVideo.executeJavaScript(`
+          (function() {
+            try {
+              let videoId = null;
+              let isLive = false;
+              
+              // Method 1: Look for video links
+              const videoLinks = Array.from(document.querySelectorAll('a[href*="/video/"]'));
+              for (const link of videoLinks) {
+                const match = link.href.match(/\\/video\\/([a-zA-Z0-9_-]{11})/);
+                if (match) {
+                  videoId = match[1];
+                  const text = link.textContent + (link.getAttribute('aria-label') || '');
+                  isLive = text.toLowerCase().includes('live');
+                  if (isLive) break; // Prefer live streams
+                }
+              }
+              
+              // Method 2: Check page data
+              if (!videoId) {
+                const scripts = Array.from(document.querySelectorAll('script'));
+                for (const script of scripts) {
+                  const content = script.textContent;
+                  if (content.includes('videoId')) {
+                    const match = content.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+                    if (match) {
+                      videoId = match[1];
+                      isLive = content.includes('"isLive":true');
+                      break;
+                    }
+                  }
+                }
+              }
+              
+              return { 
+                videoId, 
+                isLive, 
+                found: !!videoId
+              };
+            } catch (e) {
+              return { error: e.message, found: false };
+            }
+          })()
+        `);
+
+        if (result.found && result.videoId) {
+          state.youtube.videoId = result.videoId;
+          state.youtube.isLive = result.isLive;
+          loadYouTubeStream(result.videoId, result.isLive);
+        } else {
+          elements.ytVideoStatus.textContent = 'No stream found';
+          showBanner('youtube', 'No livestream found. Will retry in 15 seconds...', 'info');
+          scheduleRefresh('youtube');
+        }
+      } catch (error) {
+        console.error('YouTube detection error:', error);
+        elements.ytVideoStatus.textContent = 'Detection failed';
+        showBanner('youtube', 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
+        scheduleRefresh('youtube');
+      }
+      
+      state.youtube.detecting = false;
+      elements.ytDetectBtn.disabled = false;
+    }
+
+    function loadYouTubeStream(videoId, isLive) {
+      hideBanner('youtube');
+      
+      // Use watch page with minimal interference
+      elements.ytVideo.src = `https://www.youtube.com/watch?v=${videoId}`;
+      
+      const onVideoLoad = () => {
+        setTimeout(() => {
+          elements.ytVideo.executeJavaScript(`
+            (function() {
+              // Minimalist approach - only hide specific unwanted elements
+              const style = document.createElement('style');
+              style.textContent = \`
+                /* Hide only the UI we don't want */
+                ytd-masthead,
+                #masthead-container,
+                #related,
+                #secondary,
+                #secondary-inner,
+                ytd-watch-metadata,
+                #below,
+                #comments {
+                  display: none !important;
+                }
+                
+                body {
+                  background: #000 !important;
+                }
+              \`;
+              document.head.appendChild(style);
+              
+              return 'Video styled';
+            })()
+          `).catch(err => console.error('Video error:', err));
+        }, 2000);
+      };
+      
+      elements.ytVideo.addEventListener('did-finish-load', onVideoLoad, { once: true });
+      
+      elements.ytVideoStatus.textContent = isLive ? 'LIVE' : 'Recent Stream';
+      elements.ytStatus.className = isLive ? 'status-indicator live' : 'status-indicator offline';
+      
+      // Load chat and fix the iframe inside shadow DOM
+      elements.ytChat.src = `https://www.youtube.com/live_chat?is_popout=1&v=${videoId}`;
+      
+      const onChatLoad = () => {
+        // Access the iframe through the webview's shadow root
+        setTimeout(() => {
+          try {
+            const shadowRoot = elements.ytChat.shadowRoot;
+            if (shadowRoot) {
+              const iframe = shadowRoot.querySelector('iframe');
+              if (iframe) {
+                iframe.style.height = '100%';
+                console.log('Set iframe height to 100% via shadow root');
+              } else {
+                console.log('No iframe found in shadow root');
+              }
+            } else {
+              console.log('No shadow root found on webview');
+            }
+          } catch (err) {
+            console.error('Error accessing shadow root:', err);
+          }
+        }, 2000);
+      };
+      
+      elements.ytChat.addEventListener('did-finish-load', onChatLoad, { once: true });
+      elements.ytChat.style.display = 'block';
+      elements.ytChatBanner.classList.remove('show');
+      
+      elements.ytChatStatus.textContent = isLive ? 'Live Chat' : 'Replay Chat';
+      
+      if (!isLive) {
+        showBanner('youtube', 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
+        scheduleRefresh('youtube');
+      }
+    }
+
+    // Facebook stream detection
+    async function detectFacebookStream() {
+      if (state.facebook.detecting) return;
+      
+      state.facebook.detecting = true;
+      elements.fbDetectBtn.disabled = true;
+      elements.fbVideoStatus.textContent = 'Detecting...';
+      showBanner('facebook', 'Searching for active or recent livestream...', 'info');
+
+      if (state.autoRefreshTimers.facebook) {
+        clearTimeout(state.autoRefreshTimers.facebook);
+        state.autoRefreshTimers.facebook = null;
+      }
+
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        const result = await elements.fbVideo.executeJavaScript(`
+          (function() {
+            try {
+              let videoId = null;
+              let isLive = false;
+              
+              const videoLinks = Array.from(document.querySelectorAll('a[href*="/videos/"]'));
+              for (const link of videoLinks) {
+                const match = link.href.match(/\\/videos\\/(\\d+)/);
+                if (match) {
+                  videoId = match[1];
+                  const text = link.textContent.toLowerCase();
+                  isLive = text.includes('live');
+                  if (isLive) break;
+                }
+              }
+              
+              if (!videoId) {
+                const scripts = Array.from(document.querySelectorAll('script'));
+                for (const script of scripts) {
+                  const content = script.textContent;
+                  const match = content.match(/"video_id":"(\\d+)"/);
+                  if (match) {
+                    videoId = match[1];
+                    isLive = content.includes('"is_live":true');
+                    break;
+                  }
+                }
+              }
+              
+              return { 
+                videoId, 
+                isLive, 
+                found: !!videoId
+              };
+            } catch (e) {
+              return { error: e.message, found: false };
+            }
+          })()
+        `);
+
+        if (result.found && result.videoId) {
+          state.facebook.videoId = result.videoId;
+          state.facebook.isLive = result.isLive;
+          loadFacebookStream(result.videoId, result.isLive);
+        } else {
+          elements.fbVideoStatus.textContent = 'No stream found';
+          showBanner('facebook', 'No livestream found. Will retry in 15 seconds...', 'info');
+          scheduleRefresh('facebook');
+        }
+      } catch (error) {
+        console.error('Facebook detection error:', error);
+        elements.fbVideoStatus.textContent = 'Detection failed';
+        showBanner('facebook', 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
+        scheduleRefresh('facebook');
+      }
+      
+      state.facebook.detecting = false;
+      elements.fbDetectBtn.disabled = false;
+    }
+
+    function loadFacebookStream(videoId, isLive) {
+      hideBanner('facebook');
+      
+      elements.fbVideo.src = `https://www.facebook.com/watch/?v=${videoId}`;
+      elements.fbChat.src = `https://www.facebook.com/watch/?v=${videoId}`;
+      elements.fbChat.style.display = 'block';
+      elements.fbChatBanner.classList.remove('show');
+      
+      elements.fbStatus.className = isLive ? 'status-indicator live' : 'status-indicator offline';
+      elements.fbVideoStatus.textContent = isLive ? 'LIVE' : 'Recent Stream';
+      elements.fbChatStatus.textContent = 'Comments';
+      
+      if (!isLive) {
+        showBanner('facebook', 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
+        scheduleRefresh('facebook');
+      }
+    }
+
+    // Scheduling
+    function scheduleRefresh(platform) {
+      const timerKey = platform;
+      let countdown = state.autoRefreshInterval / 1000;
+      
+      const updateCountdown = () => {
+        if (countdown > 0) {
+          const message = `No livestream found. Retrying in ${countdown}s...`;
+          showBanner(platform, message, 'info');
+          countdown--;
+          if (countdown >= 0) {
+            setTimeout(updateCountdown, 1000);
+          }
+        }
+      };
+      updateCountdown();
+      
+      state.autoRefreshTimers[timerKey] = setTimeout(() => {
+        if (platform === 'youtube') {
+          detectYouTubeStream();
+        } else {
+          detectFacebookStream();
+        }
+      }, state.autoRefreshInterval);
+    }
+
+    // Initialize when pages load
+    elements.ytVideo.addEventListener('did-finish-load', () => {
+      if (!state.youtube.initialized) {
+        setTimeout(checkYouTubeLogin, 1000);
+      }
+    });
+
+    elements.fbVideo.addEventListener('did-finish-load', () => {
+      if (!state.facebook.initialized) {
+        setTimeout(checkFacebookLogin, 1000);
+      }
+    });
+
+    // Console logging
+    elements.ytVideo.addEventListener('console-message', (e) => {
+      console.log('YT Video:', e.message);
+    });
+
+    elements.fbVideo.addEventListener('console-message', (e) => {
+      console.log('FB Video:', e.message);
+    });
+
+    elements.ytChat.addEventListener('console-message', (e) => {
+      console.log('YT Chat:', e.message);
+    });
+
+    elements.fbChat.addEventListener('console-message', (e) => {
+      console.log('FB Chat:', e.message);
+    });
+  </script>
+</body>
+</html>
