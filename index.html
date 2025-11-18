@@ -11,24 +11,116 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg-primary: #1a1a1a;
+      --bg-secondary: #2a2a2a;
+      --bg-tertiary: #333;
+      --text-primary: #fff;
+      --text-secondary: #aaa;
+      --border-color: #444;
+      --accent-color: #1a73e8;
+      --window-id: 'main';
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --bg-tertiary: #e0e0e0;
+      --text-primary: #000;
+      --text-secondary: #666;
+      --border-color: #ccc;
+      --accent-color: #1a73e8;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: #1a1a1a;
-      color: #fff;
+      background: var(--bg-primary);
+      color: var(--text-primary);
       overflow: hidden;
+    }
+
+    .app-header {
+      background: var(--bg-tertiary);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .settings-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .settings-btn:hover {
+      background: var(--bg-tertiary);
     }
 
     .container {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      height: 100vh;
+      height: calc(100vh - 41px);
       gap: 2px;
       background: #000;
     }
 
+    .container.layout-2x2 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .container.layout-3x2 {
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .container.layout-4x2 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .container.layout-1x1 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+
+    .container.layout-1x3 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+
+    .container.layout-2x1 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+    }
+
+    .container.layout-2x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr;
+    }
+
+    .container.layout-3x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
+
+    .container.layout-4x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
+
     .quadrant {
-      background: #2a2a2a;
+      background: var(--bg-secondary);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -36,14 +128,14 @@
     }
 
     .quadrant-header {
-      background: #333;
+      background: var(--bg-tertiary);
       padding: 8px 12px;
       font-size: 14px;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #444;
+      border-bottom: 1px solid var(--border-color);
       flex-shrink: 0;
     }
 
@@ -66,25 +158,20 @@
       animation: pulse 2s infinite;
     }
 
-    .status-indicator.offline {
-      background: #666;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
     }
 
     .status-text {
       font-size: 12px;
-      color: #aaa;
-    }
-
-    .viewer-count {
-      font-size: 12px;
-      color: #aaa;
-      margin-left: 8px;
+      color: var(--text-secondary);
     }
 
     .btn {
-      background: #444;
-      border: none;
-      color: #fff;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       padding: 4px 12px;
       border-radius: 4px;
       font-size: 11px;
@@ -93,30 +180,12 @@
     }
 
     .btn:hover {
-      background: #555;
-    }
-
-    .btn:active {
-      background: #333;
+      background: var(--bg-tertiary);
     }
 
     .btn:disabled {
-      background: #333;
-      cursor: not-allowed;
       opacity: 0.5;
-    }
-
-    .btn-primary {
-      background: #1a73e8;
-    }
-
-    .btn-primary:hover {
-      background: #1557b0;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      cursor: not-allowed;
     }
 
     .content-wrapper {
@@ -154,30 +223,10 @@
 
     webview {
       flex: 1;
-      background: #1a1a1a;
+      background: var(--bg-primary);
       min-height: 0;
       width: 100%;
       height: 100%;
-    }
-
-    .spinner {
-      border: 3px solid #444;
-      border-top: 3px solid #fff;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 12px;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
     }
 
     .loading-overlay {
@@ -198,372 +247,2209 @@
       display: none;
     }
 
+    .spinner {
+      border: 3px solid var(--border-color);
+      border-top: 3px solid var(--text-primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     .loading-text {
-      color: #aaa;
+      color: var(--text-secondary);
       margin-top: 12px;
       font-size: 14px;
     }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .settings-section {
+      margin-bottom: 30px;
+    }
+
+    .settings-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .setting-item {
+      margin-bottom: 20px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border-color);
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: var(--accent-color);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(26px);
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .radio-option input[type="radio"] {
+      margin-right: 8px;
+      cursor: pointer;
+    }
+
+    .layout-preview {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .layout-grid {
+      display: grid;
+      gap: 8px;
+      max-width: 400px;
+    }
+
+    .layout-grid.preview-2x2 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .layout-grid.preview-3x2 {
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .layout-grid.preview-4x2 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .layout-grid.preview-1x1 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      height: 80px;
+    }
+
+    .layout-grid.preview-1x3 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+
+    .layout-grid.preview-2x1 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      height: 80px;
+    }
+
+    .layout-grid.preview-2x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr;
+    }
+
+    .layout-grid.preview-3x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
+
+    .layout-grid.preview-4x2-vertical {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    }
+
+    .layout-cell {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: 4px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .layout-cell:hover {
+      border-color: var(--accent-color);
+      background: var(--bg-tertiary);
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg-primary);
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    .service-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .service-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .service-status.logged-in {
+      color: #4caf50;
+    }
+
+    .service-status.logged-out {
+      color: #f44336;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #1557b0;
+    }
+
+    .content-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .content-option {
+      padding: 20px;
+      background: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .content-option:hover {
+      border-color: var(--accent-color);
+      background: var(--bg-tertiary);
+    }
+
+    .login-modal .modal {
+      max-width: 800px;
+      height: 600px;
+    }
+
+    .login-modal .modal-body {
+      padding: 0;
+      height: calc(100% - 60px);
+    }
+
+    .login-modal webview {
+      width: 100%;
+      height: 100%;
+    }
+
+    .file-input-wrapper {
+      margin-top: 12px;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      display: block;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .url-input-wrapper {
+      margin-top: 12px;
+    }
+
+    .url-input-wrapper input[type="text"] {
+      display: block;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .url-input-wrapper input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+
+    .file-viewer {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      padding: 20px;
+      background: var(--bg-primary);
+    }
+
+    .file-viewer img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .file-viewer pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .file-viewer embed {
+      width: 100%;
+      height: 100%;
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <!-- YouTube Video -->
-    <div class="quadrant" id="yt-video-quadrant">
-      <div class="quadrant-header">
-        <div class="platform-name">
-          <span class="status-indicator" id="yt-status"></span>
-          <span>YouTube Video</span>
-        </div>
-        <div class="header-controls">
-          <span class="status-text" id="yt-video-status">Initializing...</span>
-          <span class="viewer-count" id="yt-viewers"></span>
-          <button class="btn" id="yt-login-btn" onclick="loginYouTube()" style="display:none;">Login</button>
-          <button class="btn" id="yt-detect-btn" onclick="detectYouTubeStream()" disabled>Detect Stream</button>
-        </div>
+<body data-theme="dark">
+  <div class="app-header">
+    <div class="app-title">Livestream Chat Monitor <span id="window-label"></span></div>
+    <div>
+      <button class="settings-btn" id="second-window-btn" onclick="openOrFocusSecondWindow()" style="display:none; margin-right: 8px;">📺 Second Window</button>
+      <button class="settings-btn" id="settings-btn" onclick="openSettings()">⚙️ Settings</button>
+    </div>
+  </div>
+
+  <div class="container layout-2x2" id="main-container">
+    <!-- Quadrants will be generated dynamically -->
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Settings</h2>
+        <button class="modal-close" onclick="closeSettings()">×</button>
       </div>
-      <div class="content-wrapper">
-        <div class="banner-message" id="yt-banner"></div>
-        <div class="loading-overlay" id="yt-loading">
-          <div class="spinner"></div>
-          <div class="loading-text">Checking login status...</div>
+      <div class="modal-body">
+        <!-- Appearance Section -->
+        <div class="settings-section">
+          <h3 class="section-title">Appearance</h3>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              Theme
+              <label class="toggle-switch">
+                <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                <span class="toggle-slider"></span>
+              </label>
+              <span id="theme-label" style="margin-left: 12px; font-size: 12px; color: var(--text-secondary);">Dark Mode</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              Enable Second Window
+              <label class="toggle-switch">
+                <input type="checkbox" id="second-window-toggle" onchange="toggleSecondWindow()">
+                <span class="toggle-slider"></span>
+              </label>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">Window 1 Orientation</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="orientation-main" value="horizontal" checked onchange="changeOrientation('main', 'horizontal')">
+                <span>Horizontal (Landscape)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="orientation-main" value="vertical" onchange="changeOrientation('main', 'vertical')">
+                <span>Vertical (Portrait)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">Window 1 Layout</label>
+            <div class="radio-group" id="layout-options-main"></div>
+            <div class="layout-preview">
+              <div class="layout-grid preview-2x2" id="layout-preview-main"></div>
+            </div>
+          </div>
+
+          <div id="window2-settings" style="display: none;">
+            <div class="setting-item">
+              <label class="setting-label">Window 2 Orientation</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="orientation-second" value="horizontal" checked onchange="changeOrientation('second', 'horizontal')">
+                  <span>Horizontal (Landscape)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="orientation-second" value="vertical" onchange="changeOrientation('second', 'vertical')">
+                  <span>Vertical (Portrait)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <label class="setting-label">Window 2 Layout</label>
+              <div class="radio-group" id="layout-options-second"></div>
+              <div class="layout-preview">
+                <div class="layout-grid preview-1x1" id="layout-preview-second"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <webview id="yt-video" src="https://studio.youtube.com/"></webview>
+
+        <!-- Services Section -->
+        <div class="settings-section">
+          <h3 class="section-title">Services</h3>
+          <div class="service-list">
+            <div class="service-item">
+              <div>
+                <div class="service-name">YouTube</div>
+                <div class="service-status" id="youtube-status">Checking...</div>
+              </div>
+              <button class="btn btn-primary" id="youtube-login-btn" onclick="handleYouTubeAuth()">Login</button>
+            </div>
+            <div class="service-item">
+              <div>
+                <div class="service-name">Facebook</div>
+                <div class="service-status" id="facebook-status">Checking...</div>
+              </div>
+              <button class="btn btn-primary" id="facebook-login-btn" onclick="handleFacebookAuth()">Login</button>
+            </div>
+            <div class="service-item">
+              <div>
+                <div class="service-name">Instagram</div>
+                <div class="service-status" id="instagram-status">Checking...</div>
+              </div>
+              <button class="btn btn-primary" id="instagram-login-btn" onclick="handleInstagramAuth()">Login</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Facebook Video -->
-    <div class="quadrant" id="fb-video-quadrant">
-      <div class="quadrant-header">
-        <div class="platform-name">
-          <span class="status-indicator" id="fb-status"></span>
-          <span>Facebook Video</span>
-        </div>
-        <div class="header-controls">
-          <span class="status-text" id="fb-video-status">Initializing...</span>
-          <span class="viewer-count" id="fb-viewers"></span>
-          <button class="btn" id="fb-login-btn" onclick="loginFacebook()" style="display:none;">Login</button>
-          <button class="btn" id="fb-detect-btn" onclick="detectFacebookStream()" disabled>Detect Stream</button>
-        </div>
+  <!-- Content Assignment Modal -->
+  <div class="modal-overlay" id="content-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Select Content</h2>
+        <button class="modal-close" onclick="closeContentModal()">×</button>
       </div>
-      <div class="content-wrapper">
-        <div class="banner-message" id="fb-banner"></div>
-        <div class="loading-overlay" id="fb-loading">
-          <div class="spinner"></div>
-          <div class="loading-text">Checking login status...</div>
+      <div class="modal-body">
+        <div class="content-options">
+          <div class="content-option" onclick="assignContent('youtube-video')">
+            <div>📹</div>
+            <div style="margin-top: 8px;">YouTube Video</div>
+          </div>
+          <div class="content-option" onclick="assignContent('youtube-chat')">
+            <div>💬</div>
+            <div style="margin-top: 8px;">YouTube Chat</div>
+          </div>
+          <div class="content-option" onclick="assignContent('facebook-video')">
+            <div>📹</div>
+            <div style="margin-top: 8px;">Facebook Video</div>
+          </div>
+          <div class="content-option" onclick="assignContent('facebook-chat')">
+            <div>💬</div>
+            <div style="margin-top: 8px;">Facebook Comments</div>
+          </div>
+          <div class="content-option" onclick="assignContent('instagram-video')">
+            <div>📹</div>
+            <div style="margin-top: 8px;">Instagram Video</div>
+          </div>
+          <div class="content-option" onclick="assignContent('instagram-chat')">
+            <div>💬</div>
+            <div style="margin-top: 8px;">Instagram Comments</div>
+          </div>
+          <div class="content-option" onclick="showCustomUrlInput()">
+            <div>🌐</div>
+            <div style="margin-top: 8px;">Custom URL</div>
+          </div>
+          <div class="content-option" onclick="showFileInput()">
+            <div>📄</div>
+            <div style="margin-top: 8px;">Local File</div>
+          </div>
         </div>
-        <webview id="fb-video" src="https://business.facebook.com/creatorstudio/"></webview>
+        <div class="url-input-wrapper" id="url-input-section" style="display: none;">
+          <label class="setting-label">Enter URL:</label>
+          <input type="text" id="custom-url-input" placeholder="https://example.com">
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="local-url-checkbox">
+            <label for="local-url-checkbox">Local URL (disable auto-http)</label>
+          </div>
+          <button class="btn btn-primary" onclick="assignCustomUrl()" style="margin-top: 8px;">Load URL</button>
+        </div>
+        <div class="file-input-wrapper" id="file-input-section" style="display: none;">
+          <label class="setting-label">Select File (PDF, TXT, or Image):</label>
+          <input type="file" id="file-input" accept=".pdf,.txt,.jpg,.jpeg,.png,.gif,.bmp,.svg">
+          <button class="btn btn-primary" onclick="assignLocalFile()" style="margin-top: 8px;">Load File</button>
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- YouTube Chat -->
-    <div class="quadrant" id="yt-chat-quadrant">
-      <div class="quadrant-header">
-        <div class="platform-name">
-          <span>YouTube Chat</span>
-        </div>
-        <span class="status-text" id="yt-chat-status">Waiting for stream...</span>
+  <!-- Login Modal -->
+  <div class="modal-overlay login-modal" id="login-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="login-modal-title">Login</h2>
+        <button class="modal-close" onclick="closeLoginModal()">×</button>
       </div>
-      <div class="content-wrapper">
-        <div class="banner-message info" id="yt-chat-banner">Chat will load once stream is detected</div>
-        <webview id="yt-chat" style="display:none;"></webview>
-      </div>
-    </div>
-
-    <!-- Facebook Chat -->
-    <div class="quadrant" id="fb-chat-quadrant">
-      <div class="quadrant-header">
-        <div class="platform-name">
-          <span>Facebook Comments</span>
-        </div>
-        <span class="status-text" id="fb-chat-status">Waiting for stream...</span>
-      </div>
-      <div class="content-wrapper">
-        <div class="banner-message info" id="fb-chat-banner">Comments will load once stream is detected</div>
-        <webview id="fb-chat" style="display:none;"></webview>
+      <div class="modal-body">
+        <webview id="login-webview"></webview>
       </div>
     </div>
   </div>
 
   <script>
-    // State management
-    const state = {
-      youtube: {
-        videoId: null,
-        isLive: false,
-        viewers: 0,
-        detecting: false,
-        loggedIn: false,
-        initialized: false
+    // Get window ID from query parameter or default to 'main'
+    const urlParams = new URLSearchParams(window.location.search);
+    const windowId = urlParams.get('window') || 'main';
+    
+    // Shared state across windows (using localStorage)
+    const sharedState = {
+      secondWindowEnabled: localStorage.getItem('secondWindowEnabled') === 'true',
+      secondWindowReference: null
+    };
+    
+    // Application State
+    const appState = {
+      windowId: windowId,
+      theme: localStorage.getItem('theme') || 'dark',
+      layout: localStorage.getItem(`layout_${windowId}`) || (windowId === 'main' ? '2x2' : '1x1'),
+      orientation: localStorage.getItem(`orientation_${windowId}`) || 'horizontal',
+      panels: JSON.parse(localStorage.getItem(`panels_${windowId}`) || '{}'),
+      services: {
+        youtube: { loggedIn: false, webview: null },
+        facebook: { loggedIn: false, webview: null },
+        instagram: { loggedIn: false, webview: null }
       },
-      facebook: {
-        videoId: null,
-        isLive: false,
-        viewers: 0,
-        detecting: false,
-        loggedIn: false,
-        initialized: false
-      },
-      autoRefreshTimers: {
-        youtube: null,
-        facebook: null
-      },
-      autoRefreshInterval: 15000
+      currentAssigningPanel: null,
+      autoRefreshTimers: {},
+      countdownIntervals: {},
+      isRefreshing: false
     };
 
-    // Get all elements
-    const elements = {
-      ytVideo: document.getElementById('yt-video'),
-      ytChat: document.getElementById('yt-chat'),
-      fbVideo: document.getElementById('fb-video'),
-      fbChat: document.getElementById('fb-chat'),
-      ytLoading: document.getElementById('yt-loading'),
-      fbLoading: document.getElementById('fb-loading'),
-      ytBanner: document.getElementById('yt-banner'),
-      fbBanner: document.getElementById('fb-banner'),
-      ytChatBanner: document.getElementById('yt-chat-banner'),
-      fbChatBanner: document.getElementById('fb-chat-banner'),
-      ytStatus: document.getElementById('yt-status'),
-      fbStatus: document.getElementById('fb-status'),
-      ytVideoStatus: document.getElementById('yt-video-status'),
-      fbVideoStatus: document.getElementById('fb-video-status'),
-      ytChatStatus: document.getElementById('yt-chat-status'),
-      fbChatStatus: document.getElementById('fb-chat-status'),
-      ytViewers: document.getElementById('yt-viewers'),
-      fbViewers: document.getElementById('fb-viewers'),
-      ytDetectBtn: document.getElementById('yt-detect-btn'),
-      fbDetectBtn: document.getElementById('fb-detect-btn'),
-      ytLoginBtn: document.getElementById('yt-login-btn'),
-      fbLoginBtn: document.getElementById('fb-login-btn')
-    };
-
-    // Show banner message
-    function showBanner(platform, message, type = 'info') {
-      const banner = platform === 'youtube' ? elements.ytBanner : elements.fbBanner;
-      banner.textContent = message;
-      banner.className = `banner-message ${type} show`;
+    // Helper to create unique panel key across windows
+    function getPanelKey(panelId) {
+      return `${appState.windowId}_${panelId}`;
     }
 
-    function hideBanner(platform) {
-      const banner = platform === 'youtube' ? elements.ytBanner : elements.fbBanner;
-      banner.classList.remove('show');
+    // Helper to clear all timers/intervals for a panel
+    function clearPanelTimers(panelId) {
+      const key = getPanelKey(panelId);
+      let cleared = false;
+      if (appState.autoRefreshTimers[key]) {
+        clearTimeout(appState.autoRefreshTimers[key]);
+        delete appState.autoRefreshTimers[key];
+        cleared = true;
+      }
+      if (appState.countdownIntervals[key]) {
+        clearInterval(appState.countdownIntervals[key]);
+        delete appState.countdownIntervals[key];
+        cleared = true;
+      }
+      if (cleared) {
+        console.log(`[Panel ${panelId}] Cleared timers (key: ${key})`);
+      }
     }
 
-    // Login functions
-    function loginYouTube() {
-      elements.ytVideo.src = 'https://accounts.google.com/';
-      elements.ytLoginBtn.style.display = 'none';
-      elements.ytVideoStatus.textContent = 'Logging in...';
-      hideBanner('youtube');
-      
-      // After login redirect, check status again
-      setTimeout(() => {
-        elements.ytVideo.src = 'https://studio.youtube.com/';
-        setTimeout(checkYouTubeLogin, 3000);
-      }, 5000);
-    }
+    // Save state to localStorage
+    function saveState() {
+      const wid = appState.windowId;
+      localStorage.setItem('theme', appState.theme); // Theme is shared
+      localStorage.setItem(`layout_${wid}`, appState.layout);
+      localStorage.setItem(`orientation_${wid}`, appState.orientation);
 
-    function loginFacebook() {
-      elements.fbVideo.src = 'https://www.facebook.com/login/';
-      elements.fbLoginBtn.style.display = 'none';
-      elements.fbVideoStatus.textContent = 'Logging in...';
-      hideBanner('facebook');
-      
-      setTimeout(() => {
-        elements.fbVideo.src = 'https://business.facebook.com/creatorstudio/';
-        setTimeout(checkFacebookLogin, 3000);
-      }, 5000);
-    }
-
-    // Check login status
-    async function checkYouTubeLogin() {
-      try {
-        const result = await elements.ytVideo.executeJavaScript(`
-          (function() {
-            try {
-              const url = window.location.href;
-              const html = document.body.innerHTML;
-              
-              // Check if we're on YouTube Studio and logged in
-              const isStudio = url.includes('studio.youtube.com');
-              const hasSignIn = html.includes('Sign in') || html.includes('sign in');
-              const hasChannel = html.includes('channel') || html.includes('Channel');
-              
-              // More reliable login check
-              const loggedIn = isStudio && hasChannel && !hasSignIn;
-              
-              return { loggedIn, url };
-            } catch (e) {
-              return { loggedIn: false, error: e.message };
-            }
-          })()
-        `);
-
-        state.youtube.loggedIn = result.loggedIn;
-        state.youtube.initialized = true;
-        elements.ytLoading.classList.add('hidden');
-
-        if (result.loggedIn) {
-          elements.ytVideoStatus.textContent = 'Logged in - Ready';
-          elements.ytDetectBtn.disabled = false;
-          elements.ytLoginBtn.style.display = 'none';
-          hideBanner('youtube');
-          
-          // Auto-detect stream
-          setTimeout(() => detectYouTubeStream(), 500);
+      // Save all panel data including URLs and file paths
+      const panelsToSave = {};
+      Object.keys(appState.panels).forEach(key => {
+        const panel = appState.panels[key];
+        if (panel.type === 'local-file') {
+          panelsToSave[key] = {
+            type: panel.type,
+            fileName: panel.fileName,
+            fileType: panel.fileType,
+            filePath: panel.filePath
+          };
+        } else if (panel.type === 'custom-url') {
+          panelsToSave[key] = {
+            type: panel.type,
+            url: panel.url,
+            isLocalUrl: panel.isLocalUrl || false
+          };
         } else {
-          elements.ytVideoStatus.textContent = 'Login required';
-          elements.ytDetectBtn.disabled = true;
-          elements.ytLoginBtn.style.display = 'inline-block';
-          showBanner('youtube', 'Please log in to YouTube Studio to continue', 'info');
+          panelsToSave[key] = { ...panel };
         }
-      } catch (error) {
-        console.error('YouTube login check error:', error);
-        elements.ytVideoStatus.textContent = 'Check failed';
-        elements.ytLoading.classList.add('hidden');
+      });
+
+      localStorage.setItem(`panels_${wid}`, JSON.stringify(panelsToSave));
+    }
+
+    // Toggle second window
+    function toggleSecondWindow() {
+      const enabled = document.getElementById('second-window-toggle').checked;
+      sharedState.secondWindowEnabled = enabled;
+      localStorage.setItem('secondWindowEnabled', enabled);
+
+      document.getElementById('window2-settings').style.display = enabled ? 'block' : 'none';
+
+      // Show/hide the second window button
+      if (windowId === 'main') {
+        const btn = document.getElementById('second-window-btn');
+        if (btn) {
+          btn.style.display = enabled ? 'inline-block' : 'none';
+        }
+      }
+
+      if (enabled && !sharedState.secondWindowReference) {
+        sharedState.secondWindowReference = window.open(
+          window.location.href + '?window=second',
+          'secondWindow',
+          'width=800,height=600'
+        );
+      } else if (!enabled && sharedState.secondWindowReference) {
+        sharedState.secondWindowReference.close();
+        sharedState.secondWindowReference = null;
       }
     }
 
-    async function checkFacebookLogin() {
-      try {
-        const result = await elements.fbVideo.executeJavaScript(`
-          (function() {
-            try {
-              const url = window.location.href;
-              const html = document.body.innerHTML;
-              
-              const isCreatorStudio = url.includes('business.facebook.com/creatorstudio');
-              const hasLogin = html.includes('Log Into Facebook') || html.includes('Log in');
-              
-              const loggedIn = isCreatorStudio && !hasLogin;
-              
-              return { loggedIn, url };
-            } catch (e) {
-              return { loggedIn: false, error: e.message };
-            }
-          })()
-        `);
-
-        state.facebook.loggedIn = result.loggedIn;
-        state.facebook.initialized = true;
-        elements.fbLoading.classList.add('hidden');
-
-        if (result.loggedIn) {
-          elements.fbVideoStatus.textContent = 'Logged in - Ready';
-          elements.fbDetectBtn.disabled = false;
-          elements.fbLoginBtn.style.display = 'none';
-          hideBanner('facebook');
-          
-          // Auto-detect stream
-          setTimeout(() => detectFacebookStream(), 500);
-        } else {
-          elements.fbVideoStatus.textContent = 'Login required';
-          elements.fbDetectBtn.disabled = true;
-          elements.fbLoginBtn.style.display = 'inline-block';
-          showBanner('facebook', 'Please log in to Facebook Creator Studio to continue', 'info');
-        }
-      } catch (error) {
-        console.error('Facebook login check error:', error);
-        elements.fbVideoStatus.textContent = 'Check failed';
-        elements.fbLoading.classList.add('hidden');
+    // Open or focus second window
+    function openOrFocusSecondWindow() {
+      if (sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
+        sharedState.secondWindowReference.focus();
+      } else {
+        sharedState.secondWindowReference = window.open(
+          window.location.href + '?window=second',
+          'secondWindow',
+          'width=800,height=600'
+        );
       }
     }
 
-    // YouTube stream detection
-    async function detectYouTubeStream() {
-      if (state.youtube.detecting) return;
+    // Initialize app
+    function initializeApp() {
+      console.log(`[Window ${windowId}] Initializing app...`);
+      console.log(`[Window ${windowId}] Loaded panels from localStorage:`, appState.panels);
+
+      // Update window label and hide settings button in second window
+      if (windowId === 'second') {
+        document.getElementById('window-label').textContent = '(Window 2)';
+
+        // Hide settings button in second window - settings are managed from main window
+        const settingsBtn = document.getElementById('settings-btn');
+        if (settingsBtn) {
+          settingsBtn.style.display = 'none';
+        }
+      }
+
+      // Apply saved theme
+      document.body.setAttribute('data-theme', appState.theme);
+      document.getElementById('theme-toggle').checked = appState.theme === 'dark';
+      document.getElementById('theme-label').textContent = appState.theme === 'dark' ? 'Dark Mode' : 'Light Mode';
       
-      state.youtube.detecting = true;
-      elements.ytDetectBtn.disabled = true;
-      elements.ytVideoStatus.textContent = 'Detecting...';
-      showBanner('youtube', 'Searching for active or recent livestream...', 'info');
+      // Second window toggle (only in main window)
+      if (windowId === 'main') {
+        document.getElementById('second-window-toggle').checked = sharedState.secondWindowEnabled;
+        document.getElementById('window2-settings').style.display = sharedState.secondWindowEnabled ? 'block' : 'none';
 
-      if (state.autoRefreshTimers.youtube) {
-        clearTimeout(state.autoRefreshTimers.youtube);
-        state.autoRefreshTimers.youtube = null;
+        // Show/hide the second window button
+        const btn = document.getElementById('second-window-btn');
+        if (btn) {
+          btn.style.display = sharedState.secondWindowEnabled ? 'inline-block' : 'none';
+        }
+      }
+      
+      // Apply saved orientations
+      const orientationMainRadios = document.querySelectorAll('input[name="orientation-main"]');
+      const mainOrientation = localStorage.getItem('orientation_main') || 'horizontal';
+      orientationMainRadios.forEach(radio => {
+        radio.checked = radio.value === mainOrientation;
+      });
+      
+      const orientationSecondRadios = document.querySelectorAll('input[name="orientation-second"]');
+      const secondOrientation = localStorage.getItem('orientation_second') || 'horizontal';
+      orientationSecondRadios.forEach(radio => {
+        radio.checked = radio.value === secondOrientation;
+      });
+      
+      // Update layout options for both windows
+      updateLayoutOptions('main', mainOrientation);
+      updateLayoutOptions('second', secondOrientation);
+      
+      // Set default panels if none saved
+      if (Object.keys(appState.panels).length === 0) {
+        if (windowId === 'main') {
+          appState.panels = {
+            0: { type: 'youtube-video', videoId: null, isLive: false },
+            1: { type: 'facebook-video', videoId: null, isLive: false },
+            2: { type: 'youtube-chat', videoId: null },
+            3: { type: 'facebook-chat', videoId: null }
+          };
+        } else {
+          appState.panels = {
+            0: { type: null, videoId: null, isLive: false }
+          };
+        }
+        saveState();
+      }
+      
+      generatePanels();
+      generateLayoutPreview('main');
+      generateLayoutPreview('second');
+      checkServiceStatus();
+    }
+
+    function updateLayoutOptions(targetWindow, orientation) {
+      const isSecondWindow = targetWindow === 'second';
+      const layoutOptionsId = `layout-options-${targetWindow}`;
+      
+      let layoutOptionsHTML = '';
+      
+      if (orientation === 'horizontal') {
+        if (isSecondWindow) {
+          layoutOptionsHTML = `
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x1" onchange="changeLayout('${targetWindow}', '1x1')">
+              <span>1×1 (1 panel)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="2x1" onchange="changeLayout('${targetWindow}', '2x1')">
+              <span>2×1 (2 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x2" onchange="changeLayout('${targetWindow}', '1x2')">
+              <span>1×2 (2 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x3" onchange="changeLayout('${targetWindow}', '1x3')">
+              <span>1×3 (3 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="2x2" onchange="changeLayout('${targetWindow}', '2x2')">
+              <span>2×2 (4 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="3x2" onchange="changeLayout('${targetWindow}', '3x2')">
+              <span>3×2 (6 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="4x2" onchange="changeLayout('${targetWindow}', '4x2')">
+              <span>4×2 (8 panels)</span>
+            </label>
+          `;
+        } else {
+          layoutOptionsHTML = `
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x2" onchange="changeLayout('${targetWindow}', '1x2')">
+              <span>1×2 (2 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x3" onchange="changeLayout('${targetWindow}', '1x3')">
+              <span>1×3 (3 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="2x2" onchange="changeLayout('${targetWindow}', '2x2')">
+              <span>2×2 (4 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="3x2" onchange="changeLayout('${targetWindow}', '3x2')">
+              <span>3×2 (6 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="4x2" onchange="changeLayout('${targetWindow}', '4x2')">
+              <span>4×2 (8 panels)</span>
+            </label>
+          `;
+        }
+      } else {
+        // Vertical layouts
+        if (isSecondWindow) {
+          layoutOptionsHTML = `
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x1" onchange="changeLayout('${targetWindow}', '1x1')">
+              <span>1 row (1 panel)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x2" onchange="changeLayout('${targetWindow}', '1x2')">
+              <span>2 rows (2 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="1x3" onchange="changeLayout('${targetWindow}', '1x3')">
+              <span>3 rows (3 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="2x2-vertical" onchange="changeLayout('${targetWindow}', '2x2-vertical')">
+              <span>4 rows (4 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="3x2-vertical" onchange="changeLayout('${targetWindow}', '3x2-vertical')">
+              <span>6 rows (6 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="4x2-vertical" onchange="changeLayout('${targetWindow}', '4x2-vertical')">
+              <span>8 rows (8 panels)</span>
+            </label>
+          `;
+        } else {
+          layoutOptionsHTML = `
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="2x2-vertical" onchange="changeLayout('${targetWindow}', '2x2-vertical')">
+              <span>4 rows (4 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="3x2-vertical" onchange="changeLayout('${targetWindow}', '3x2-vertical')">
+              <span>6 rows (6 panels)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="layout-${targetWindow}" value="4x2-vertical" onchange="changeLayout('${targetWindow}', '4x2-vertical')">
+              <span>8 rows (8 panels)</span>
+            </label>
+          `;
+        }
+      }
+      
+      document.getElementById(layoutOptionsId).innerHTML = layoutOptionsHTML;
+      
+      // Re-check current layout if it exists
+      const currentLayout = localStorage.getItem(`layout_${targetWindow}`) || (targetWindow === 'main' ? '2x2' : '1x1');
+      const currentLayoutRadio = document.querySelector(`input[name="layout-${targetWindow}"][value="${currentLayout}"]`);
+      if (currentLayoutRadio) {
+        currentLayoutRadio.checked = true;
+      } else {
+        // Default to first option if current layout not available
+        const firstRadio = document.querySelector(`input[name="layout-${targetWindow}"]`);
+        if (firstRadio) {
+          firstRadio.checked = true;
+        }
+      }
+    }
+
+    // Generate panels based on layout
+    function generatePanels() {
+      if (appState.isRefreshing) return; // Prevent multiple simultaneous refreshes
+      appState.isRefreshing = true;
+      
+      const container = document.getElementById('main-container');
+      container.innerHTML = '';
+      container.className = `container layout-${appState.layout}`;
+      
+      const panelCount = getPanelCount(appState.layout);
+      
+      for (let i = 0; i < panelCount; i++) {
+        if (!appState.panels[i]) {
+          appState.panels[i] = { type: null, videoId: null, isLive: false };
+        }
+        
+        const panel = appState.panels[i];
+        const quadrant = createPanelElement(i, panel);
+        container.appendChild(quadrant);
+      }
+      
+      // Initialize panels after they're all created
+      setTimeout(() => {
+        for (let i = 0; i < panelCount; i++) {
+          initializePanel(i);
+        }
+        appState.isRefreshing = false;
+      }, 100);
+    }
+
+    function getPanelCount(layout) {
+      const counts = {
+        '1x1': 1, '2x1': 2, '1x2': 2, '1x3': 3,
+        '2x2': 4, '2x2-vertical': 4,
+        '3x2': 6, '3x2-vertical': 6,
+        '4x2': 8, '4x2-vertical': 8
+      };
+      return counts[layout] || 4;
+    }
+
+    // Create a panel element
+    function createPanelElement(panelId, panel) {
+      const quadrant = document.createElement('div');
+      quadrant.className = 'quadrant';
+      quadrant.id = `panel-${panelId}`;
+      
+      const contentType = panel.type || 'empty';
+      const title = getPanelTitle(contentType);
+      
+      const showDetectBtn = (contentType === 'youtube-video' || contentType === 'facebook-video') ? '' : 'style="display:none;"';
+      
+      quadrant.innerHTML = `
+        <div class="quadrant-header">
+          <div class="platform-name">
+            <span class="status-indicator" id="status-${panelId}"></span>
+            <span>${title}</span>
+          </div>
+          <div class="header-controls">
+            <span class="status-text" id="status-text-${panelId}">Ready</span>
+            <button class="btn" id="detect-btn-${panelId}" ${showDetectBtn} onclick="manualDetect(${panelId})">Detect Stream</button>
+          </div>
+        </div>
+        <div class="content-wrapper">
+          <div class="banner-message" id="banner-${panelId}"></div>
+          <div class="loading-overlay hidden" id="loading-${panelId}">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading...</div>
+          </div>
+          <webview id="webview-${panelId}" style="display:none;"></webview>
+        </div>
+      `;
+      
+      return quadrant;
+    }
+
+    function manualDetect(panelId) {
+      const panel = appState.panels[panelId];
+      if (panel.type === 'youtube-video') {
+        detectYouTubeStream(panelId);
+      } else if (panel.type === 'facebook-video') {
+        detectFacebookStream(panelId);
+      }
+    }
+
+    function getPanelTitle(type) {
+      const titles = {
+        'youtube-video': 'YouTube Video',
+        'youtube-chat': 'YouTube Chat',
+        'facebook-video': 'Facebook Video',
+        'facebook-chat': 'Facebook Comments',
+        'instagram-video': 'Instagram Video',
+        'instagram-chat': 'Instagram Comments',
+        'custom-url': 'Custom URL',
+        'local-file': 'Local File',
+        'empty': 'Empty Panel'
+      };
+      return titles[type] || 'Panel';
+    }
+
+    // Generate layout preview
+    function generateLayoutPreview(targetWindow) {
+      const wid = targetWindow || windowId;
+      const preview = document.getElementById(`layout-preview-${wid}`);
+      if (!preview) return; // Element doesn't exist yet
+
+      const layout = localStorage.getItem(`layout_${wid}`) || (wid === 'main' ? '2x2' : '1x1');
+      const panels = wid === windowId ? appState.panels : JSON.parse(localStorage.getItem(`panels_${wid}`) || '{}');
+
+      preview.innerHTML = '';
+      preview.className = `layout-grid preview-${layout}`;
+
+      const panelCount = getPanelCount(layout);
+
+      for (let i = 0; i < panelCount; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'layout-cell';
+
+        if (wid === windowId) {
+          // Current window - can edit
+          cell.onclick = () => openContentModal(i);
+        } else {
+          // Other window - save which window we're editing
+          cell.onclick = () => {
+            appState.currentAssigningWindow = wid;
+            openContentModal(i);
+          };
+        }
+
+        const panel = panels[i];
+        cell.textContent = panel && panel.type ? getPanelTitle(panel.type) : 'Empty';
+
+        preview.appendChild(cell);
+      }
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      const isDark = document.getElementById('theme-toggle').checked;
+      appState.theme = isDark ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', appState.theme);
+      document.getElementById('theme-label').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      saveState();
+    }
+
+    // Orientation change
+    function changeOrientation(targetWindow, orientation) {
+      localStorage.setItem(`orientation_${targetWindow}`, orientation);
+      updateLayoutOptions(targetWindow, orientation);
+
+      if (targetWindow === windowId) {
+        appState.orientation = orientation;
       }
 
-      try {
-        await new Promise(resolve => setTimeout(resolve, 2000));
+      generateLayoutPreview(targetWindow);
 
-        const result = await elements.ytVideo.executeJavaScript(`
-          (function() {
+      // Notify the second window to reload if we're changing its settings from main window
+      if (targetWindow === 'second' && windowId === 'main' && sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
+        try {
+          sharedState.secondWindowReference.location.reload();
+        } catch (e) {
+          console.log('Could not reload second window:', e);
+        }
+      }
+    }
+
+    function changeLayout(targetWindow, layout) {
+      localStorage.setItem(`layout_${targetWindow}`, layout);
+
+      if (targetWindow === windowId) {
+        appState.layout = layout;
+        document.getElementById('main-container').className = `container layout-${layout}`;
+        generatePanels();
+      }
+
+      generateLayoutPreview(targetWindow);
+      saveState();
+
+      // Notify the second window to reload if we're changing its settings from main window
+      if (targetWindow === 'second' && windowId === 'main' && sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
+        try {
+          sharedState.secondWindowReference.location.reload();
+        } catch (e) {
+          console.log('Could not reload second window:', e);
+        }
+      }
+    }
+
+    // Settings modal
+    function openSettings() {
+      document.getElementById('settings-modal').classList.add('show');
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('show');
+    }
+
+    // Content assignment modal
+    function openContentModal(panelId) {
+      appState.currentAssigningPanel = panelId;
+      const targetWindow = appState.currentAssigningWindow || windowId;
+      console.log(`[Content Modal] Opening for panel ${panelId} in window '${targetWindow}' (current window: '${windowId}', assigned window: '${appState.currentAssigningWindow}')`);
+
+      document.getElementById('content-modal').classList.add('show');
+      document.getElementById('url-input-section').style.display = 'none';
+      document.getElementById('file-input-section').style.display = 'none';
+      document.querySelector('.content-options').style.display = 'grid';
+
+      // Reset inputs
+      document.getElementById('custom-url-input').value = '';
+      document.getElementById('local-url-checkbox').checked = false;
+      document.getElementById('file-input').value = '';
+    }
+
+    function closeContentModal() {
+      document.getElementById('content-modal').classList.remove('show');
+      document.getElementById('url-input-section').style.display = 'none';
+      document.getElementById('file-input-section').style.display = 'none';
+      document.querySelector('.content-options').style.display = 'grid';
+      appState.currentAssigningPanel = null;
+      appState.currentAssigningWindow = null; // Reset window targeting
+      console.log('[Content Modal] Closed and reset assignment state');
+    }
+
+    function showCustomUrlInput() {
+      const panelId = appState.currentAssigningPanel;
+      const targetWindow = appState.currentAssigningWindow || windowId;
+
+      // Get the panel data from the correct window
+      let panel;
+      if (targetWindow === windowId) {
+        panel = appState.panels[panelId];
+      } else {
+        const panels = JSON.parse(localStorage.getItem(`panels_${targetWindow}`) || '{}');
+        panel = panels[panelId];
+      }
+
+      document.querySelector('.content-options').style.display = 'none';
+      document.getElementById('url-input-section').style.display = 'block';
+
+      // Pre-fill if editing existing custom URL
+      const urlInput = document.getElementById('custom-url-input');
+      const localUrlCheckbox = document.getElementById('local-url-checkbox');
+
+      if (panel && panel.type === 'custom-url') {
+        urlInput.value = panel.url || '';
+        localUrlCheckbox.checked = panel.isLocalUrl || false;
+        console.log(`[Content Modal] Pre-filled URL for window ${targetWindow} panel ${panelId}: ${panel.url}`);
+      } else {
+        urlInput.value = '';
+        localUrlCheckbox.checked = false;
+      }
+
+      urlInput.focus();
+    }
+
+    function showFileInput() {
+      document.querySelector('.content-options').style.display = 'none';
+      document.getElementById('file-input-section').style.display = 'block';
+    }
+
+    function assignCustomUrl() {
+      let url = document.getElementById('custom-url-input').value.trim();
+      const isLocalUrl = document.getElementById('local-url-checkbox').checked;
+
+      if (!url) {
+        alert('Please enter a valid URL');
+        return;
+      }
+
+      if (!isLocalUrl && !url.startsWith('http://') && !url.startsWith('https://')) {
+        url = 'http://' + url;
+      }
+
+      const panelId = appState.currentAssigningPanel;
+      const targetWindow = appState.currentAssigningWindow || windowId;
+
+      console.log(`[Assign URL] URL: ${url}, Panel: ${panelId}, Target Window: ${targetWindow}`);
+
+      if (panelId !== null) {
+        if (targetWindow === windowId) {
+          // Current window - update and regenerate only this panel
+          appState.panels[panelId] = { type: 'custom-url', url: url, isLocalUrl: isLocalUrl };
+          saveState();
+          regenerateSinglePanel(panelId);
+          generateLayoutPreview(windowId);
+        } else {
+          // Other window - save to its storage and reload
+          const panels = JSON.parse(localStorage.getItem(`panels_${targetWindow}`) || '{}');
+          panels[panelId] = { type: 'custom-url', url: url, isLocalUrl: isLocalUrl };
+          localStorage.setItem(`panels_${targetWindow}`, JSON.stringify(panels));
+          console.log(`[Assign URL] Updated localStorage for window '${targetWindow}', reloading window...`);
+
+          // Reload the second window if it's open
+          if (targetWindow === 'second' && sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
             try {
-              let videoId = null;
-              let isLive = false;
-              
-              // Method 1: Look for video links
-              const videoLinks = Array.from(document.querySelectorAll('a[href*="/video/"]'));
-              for (const link of videoLinks) {
-                const match = link.href.match(/\\/video\\/([a-zA-Z0-9_-]{11})/);
-                if (match) {
-                  videoId = match[1];
-                  const text = link.textContent + (link.getAttribute('aria-label') || '');
-                  isLive = text.toLowerCase().includes('live');
-                  if (isLive) break; // Prefer live streams
-                }
+              sharedState.secondWindowReference.location.reload();
+            } catch (e) {
+              console.log('Could not reload second window:', e);
+            }
+          }
+
+          generateLayoutPreview(targetWindow);
+        }
+      }
+      closeContentModal();
+    }
+
+    function assignLocalFile() {
+      const fileInput = document.getElementById('file-input');
+      const file = fileInput.files[0];
+      
+      if (!file) {
+        alert('Please select a file');
+        return;
+      }
+      
+      const panelId = appState.currentAssigningPanel;
+      const targetWindow = appState.currentAssigningWindow || windowId;
+      
+      if (panelId !== null) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const panelData = { 
+            type: 'local-file', 
+            fileName: file.name,
+            fileType: file.type,
+            filePath: file.path,
+            fileData: e.target.result
+          };
+          
+          if (targetWindow === windowId) {
+            // Current window
+            appState.panels[panelId] = panelData;
+            saveState();
+            regenerateSinglePanel(panelId);
+            generateLayoutPreview(windowId);
+          } else {
+            // Other window - save to its storage (without fileData) and reload
+            const panels = JSON.parse(localStorage.getItem(`panels_${targetWindow}`) || '{}');
+            panels[panelId] = {
+              type: 'local-file',
+              fileName: file.name,
+              fileType: file.type,
+              filePath: file.path
+            };
+            localStorage.setItem(`panels_${targetWindow}`, JSON.stringify(panels));
+            console.log(`[Assign File] Updated localStorage for window '${targetWindow}', reloading window...`);
+
+            // Reload the second window if it's open
+            if (targetWindow === 'second' && sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
+              try {
+                sharedState.secondWindowReference.location.reload();
+              } catch (e) {
+                console.log('Could not reload second window:', e);
               }
-              
-              // Method 2: Check page data
-              if (!videoId) {
-                const scripts = Array.from(document.querySelectorAll('script'));
-                for (const script of scripts) {
-                  const content = script.textContent;
-                  if (content.includes('videoId')) {
-                    const match = content.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-                    if (match) {
-                      videoId = match[1];
-                      isLive = content.includes('"isLive":true');
-                      break;
-                    }
+            }
+
+            generateLayoutPreview(targetWindow);
+          }
+        };
+        
+        if (file.type === 'application/pdf' || file.type.startsWith('image/')) {
+          reader.readAsDataURL(file);
+        } else {
+          reader.readAsText(file);
+        }
+      }
+      closeContentModal();
+    }
+
+    function assignContent(contentType) {
+      const panelId = appState.currentAssigningPanel;
+      const targetWindow = appState.currentAssigningWindow || windowId;
+
+      console.log(`[Assign Content] Type: ${contentType}, Panel: ${panelId}, Target Window: ${targetWindow}, Current Window: ${windowId}`);
+
+      if (panelId !== null) {
+        if (targetWindow === windowId) {
+          // Current window - update directly
+          appState.panels[panelId] = { type: contentType, videoId: null, isLive: false };
+          saveState();
+          regenerateSinglePanel(panelId);
+        } else {
+          // Other window - update localStorage and reload that window
+          const panels = JSON.parse(localStorage.getItem(`panels_${targetWindow}`) || '{}');
+          panels[panelId] = { type: contentType, videoId: null, isLive: false };
+          localStorage.setItem(`panels_${targetWindow}`, JSON.stringify(panels));
+          console.log(`[Assign Content] Updated localStorage for window '${targetWindow}', reloading window...`);
+
+          // Reload the second window if it's open
+          if (targetWindow === 'second' && sharedState.secondWindowReference && !sharedState.secondWindowReference.closed) {
+            try {
+              sharedState.secondWindowReference.location.reload();
+            } catch (e) {
+              console.log('Could not reload second window:', e);
+            }
+          }
+        }
+
+        generateLayoutPreview('main');
+        generateLayoutPreview('second');
+      }
+      closeContentModal();
+    }
+
+    function regenerateSinglePanel(panelId) {
+      const container = document.getElementById('main-container');
+      const existingPanel = document.getElementById(`panel-${panelId}`);
+
+      // Clear any timers/intervals/banners for this panel before regenerating
+      clearPanelTimers(panelId);
+      hideBanner(panelId);
+
+      if (existingPanel) {
+        const panel = appState.panels[panelId];
+        const newPanel = createPanelElement(panelId, panel);
+        container.replaceChild(newPanel, existingPanel);
+
+        // Initialize only this panel
+        setTimeout(() => initializePanel(panelId), 100);
+      }
+    }
+
+    // Instagram stream detection
+    async function detectInstagramStream(panelId) {
+      const panel = appState.panels[panelId];
+      if (!appState.services.instagram.webview) return;
+
+      // Clear any existing refresh timer and countdown interval
+      clearPanelTimers(panelId);
+      
+      const webview = appState.services.instagram.webview;
+      const statusText = document.getElementById(`status-text-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+      
+      if (statusText) statusText.textContent = 'Detecting...';
+      if (loading) loading.classList.remove('hidden');
+      showBanner(panelId, 'Searching for livestream...', 'info');
+      
+      webview.src = 'https://www.instagram.com/';
+      
+      const checkForStream = async () => {
+        try {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          
+          const result = await webview.executeJavaScript(`
+            (function() {
+              try {
+                let videoId = null;
+                let isLive = false;
+                
+                // Instagram live streams are typically in the stories section
+                const liveLinks = Array.from(document.querySelectorAll('a[href*="/live/"]'));
+                if (liveLinks.length > 0) {
+                  const match = liveLinks[0].href.match(/\\/live\\/([^/?]+)/);
+                  if (match) {
+                    videoId = match[1];
+                    isLive = true;
                   }
                 }
+                
+                return { videoId, isLive, found: !!videoId };
+              } catch (e) {
+                return { error: e.message, found: false };
               }
-              
-              return { 
-                videoId, 
-                isLive, 
-                found: !!videoId
-              };
-            } catch (e) {
-              return { error: e.message, found: false };
+            })()
+          `);
+          
+          if (result.found && result.videoId) {
+            const shouldUpdate = !panel.videoId || 
+                                panel.videoId !== result.videoId || 
+                                (!panel.isLive && result.isLive);
+            
+            if (shouldUpdate) {
+              panel.videoId = result.videoId;
+              panel.isLive = result.isLive;
+              loadInstagramStream(panelId, result.videoId, result.isLive);
+            } else {
+              if (loading) loading.classList.add('hidden');
+              if (statusText) statusText.textContent = result.isLive ? 'LIVE' : 'Recent Stream';
+              hideBanner(panelId);
             }
-          })()
-        `);
-
-        if (result.found && result.videoId) {
-          state.youtube.videoId = result.videoId;
-          state.youtube.isLive = result.isLive;
-          loadYouTubeStream(result.videoId, result.isLive);
-        } else {
-          elements.ytVideoStatus.textContent = 'No stream found';
-          showBanner('youtube', 'No livestream found. Will retry in 15 seconds...', 'info');
-          scheduleRefresh('youtube');
+          } else {
+            if (statusText) statusText.textContent = 'No stream found';
+            if (loading) loading.classList.add('hidden');
+            showBanner(panelId, 'No livestream found. Will retry in 15 seconds...', 'info');
+            scheduleRefresh(panelId, 'instagram');
+          }
+        } catch (error) {
+          console.error('Instagram detection error:', error);
+          if (statusText) statusText.textContent = 'Detection failed';
+          if (loading) loading.classList.add('hidden');
+          showBanner(panelId, 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
+          scheduleRefresh(panelId, 'instagram');
         }
-      } catch (error) {
-        console.error('YouTube detection error:', error);
-        elements.ytVideoStatus.textContent = 'Detection failed';
-        showBanner('youtube', 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
-        scheduleRefresh('youtube');
-      }
+      };
       
-      state.youtube.detecting = false;
-      elements.ytDetectBtn.disabled = false;
+      webview.addEventListener('did-finish-load', checkForStream, { once: true });
     }
 
-    function loadYouTubeStream(videoId, isLive) {
-      hideBanner('youtube');
+    function loadInstagramStream(panelId, videoId, isLive) {
+      const panel = appState.panels[panelId];
+      const webview = document.getElementById(`webview-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+      const statusIndicator = document.getElementById(`status-${panelId}`);
+      const statusText = document.getElementById(`status-text-${panelId}`);
       
-      // Use watch page with minimal interference
-      elements.ytVideo.src = `https://www.youtube.com/watch?v=${videoId}`;
+      hideBanner(panelId);
+      
+      webview.src = `https://www.instagram.com/live/${videoId}`;
       
       const onVideoLoad = () => {
         setTimeout(() => {
-          elements.ytVideo.executeJavaScript(`
+          const shadowRoot = webview.shadowRoot;
+          if (shadowRoot) {
+            const iframe = shadowRoot.querySelector('iframe');
+            if (iframe) {
+              iframe.style.height = '100%';
+            }
+          }
+        }, 1000);
+      };
+      
+      webview.addEventListener('did-finish-load', onVideoLoad, { once: true });
+      
+      if (loading) loading.classList.add('hidden');
+      webview.style.display = 'block';
+      
+      if (statusIndicator) statusIndicator.className = isLive ? 'status-indicator live' : 'status-indicator offline';
+      if (statusText) statusText.textContent = isLive ? 'LIVE' : 'Recent Stream';
+      
+      loadInstagramChatInPanels(videoId, isLive);
+      
+      if (!isLive) {
+        showBanner(panelId, 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
+        scheduleRefresh(panelId, 'instagram');
+      }
+    }
+
+    function loadInstagramChatInPanels(videoId, isLive) {
+      Object.keys(appState.panels).forEach(panelId => {
+        const panel = appState.panels[panelId];
+        if (panel.type === 'instagram-chat') {
+          const webview = document.getElementById(`webview-${panelId}`);
+          const loading = document.getElementById(`loading-${panelId}`);
+          const banner = document.getElementById(`banner-${panelId}`);
+          const statusText = document.getElementById(`status-text-${panelId}`);
+          
+          webview.src = `https://www.instagram.com/live/${videoId}`;
+          
+          if (loading) loading.classList.add('hidden');
+          if (banner) banner.classList.remove('show');
+          webview.style.display = 'block';
+          if (statusText) statusText.textContent = 'Comments';
+        }
+      });
+    }
+
+    // Initialize panel content
+    function initializePanel(panelId) {
+      const panel = appState.panels[panelId];
+      console.log(`[Window ${windowId}] Initializing panel ${panelId}:`, panel);
+      if (!panel || !panel.type) {
+        console.log(`[Window ${windowId}] Panel ${panelId} has no type, skipping`);
+        return;
+      }
+      
+      const webview = document.getElementById(`webview-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+      const contentWrapper = webview ? webview.parentElement : null;
+      
+      if (!webview || !loading || !contentWrapper) return;
+      
+      // Always hide loading by default, only show for specific types
+      loading.classList.add('hidden');
+      
+      if (panel.type === 'youtube-video') {
+        if (appState.services.youtube.loggedIn) {
+          loading.classList.remove('hidden');
+          setTimeout(() => detectYouTubeStream(panelId), 1000);
+        } else {
+          showBanner(panelId, 'Please log in to YouTube in Settings', 'info');
+        }
+      } else if (panel.type === 'youtube-chat') {
+        // Chat will load when video is detected
+      } else if (panel.type === 'facebook-video') {
+        if (appState.services.facebook.loggedIn) {
+          loading.classList.remove('hidden');
+          setTimeout(() => detectFacebookStream(panelId), 1000);
+        } else {
+          showBanner(panelId, 'Please log in to Facebook in Settings', 'info');
+        }
+      } else if (panel.type === 'facebook-chat') {
+        // Chat will load when video is detected
+      } else if (panel.type === 'custom-url') {
+        console.log(`[Window ${windowId}] [Panel ${panelId}] Loading custom URL:`, panel.url);
+        if (panel.url) {
+          console.log(`[Window ${windowId}] [Panel ${panelId}] Setting webview.src to:`, panel.url);
+          webview.src = panel.url;
+          webview.style.display = 'block';
+          console.log(`[Window ${windowId}] [Panel ${panelId}] Webview display set to block`);
+
+          webview.addEventListener('did-start-loading', () => {
+            console.log(`[Window ${windowId}] [Panel ${panelId}] Webview started loading`);
+          });
+
+          webview.addEventListener('did-fail-load', (event) => {
+            console.error(`[Window ${windowId}] [Panel ${panelId}] Webview failed to load:`, event);
+          });
+
+          // Fix iframe height in custom URL webview
+          const onCustomUrlLoad = () => {
+            console.log(`[Window ${windowId}] [Panel ${panelId}] Webview finished loading`);
+            setTimeout(() => {
+              const shadowRoot = webview.shadowRoot;
+              if (shadowRoot) {
+                const iframe = shadowRoot.querySelector('iframe');
+                if (iframe) {
+                  iframe.style.height = '100%';
+                  console.log(`[Window ${windowId}] [Panel ${panelId}] Set iframe height to 100%`);
+                }
+              }
+            }, 1000);
+          };
+
+          webview.addEventListener('did-finish-load', onCustomUrlLoad, { once: true });
+
+          const statusTextEl = document.getElementById(`status-text-${panelId}`);
+          if (statusTextEl) {
+            statusTextEl.textContent = 'Loaded';
+          }
+        } else {
+          console.error(`[Window ${windowId}] [Panel ${panelId}] Custom URL panel has no URL!`, panel);
+          showBanner(panelId, 'Error: No URL configured', 'error');
+        }
+      } else if (panel.type === 'local-file') {
+        // If we have saved path, try to reload the file
+        if (panel.filePath && !panel.fileData) {
+          loadFileFromPath(panelId, panel);
+        } else if (panel.fileData) {
+          displayLocalFile(panelId, panel);
+        } else {
+          showBanner(panelId, 'File not loaded. Please re-select the file.', 'info');
+        }
+      }
+    }
+
+    function loadFileFromPath(panelId, panel) {
+      // Try to read the file from the saved path
+      try {
+        fetch('file://' + panel.filePath)
+          .then(response => response.blob())
+          .then(blob => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              panel.fileData = e.target.result;
+              displayLocalFile(panelId, panel);
+            };
+            
+            if (panel.fileType === 'application/pdf' || panel.fileType.startsWith('image/')) {
+              reader.readAsDataURL(blob);
+            } else {
+              reader.readAsText(blob);
+            }
+          })
+          .catch(err => {
+            console.error('Failed to load file from path:', err);
+            showBanner(panelId, 'Could not load file. Please re-select it.', 'info');
+          });
+      } catch (err) {
+        console.error('Error loading file:', err);
+        showBanner(panelId, 'Could not load file. Please re-select it.', 'info');
+      }
+    }
+
+    function displayLocalFile(panelId, panel) {
+      const contentWrapper = document.getElementById(`webview-${panelId}`).parentElement;
+      const webview = document.getElementById(`webview-${panelId}`);
+      webview.style.display = 'none';
+      
+      // Remove any existing file viewer
+      const existingViewer = contentWrapper.querySelector('.file-viewer');
+      if (existingViewer) existingViewer.remove();
+      
+      const viewer = document.createElement('div');
+      viewer.className = 'file-viewer';
+      
+      if (panel.fileType.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = panel.fileData;
+        img.alt = panel.fileName;
+        viewer.appendChild(img);
+      } else if (panel.fileType === 'application/pdf') {
+        // Use object tag with data URL for PDF
+        const obj = document.createElement('object');
+        obj.data = panel.fileData;
+        obj.type = 'application/pdf';
+        obj.style.width = '100%';
+        obj.style.height = '100%';
+        
+        // Fallback message
+        const fallback = document.createElement('p');
+        fallback.textContent = `Unable to display PDF: ${panel.fileName}. The file may need to be opened externally.`;
+        fallback.style.padding = '20px';
+        obj.appendChild(fallback);
+        
+        viewer.appendChild(obj);
+      } else if (panel.fileType === 'text/plain' || panel.fileName.endsWith('.txt')) {
+        const pre = document.createElement('pre');
+        pre.textContent = panel.fileData;
+        viewer.appendChild(pre);
+      } else {
+        viewer.textContent = 'Unsupported file type';
+      }
+      
+      contentWrapper.appendChild(viewer);
+      document.getElementById(`status-text-${panelId}`).textContent = panel.fileName;
+    }
+
+    // Service authentication
+    function checkServiceStatus() {
+      console.log(`[Window ${windowId}] Checking service status...`);
+
+      // Second window should use cached login status from main window
+      if (windowId === 'second') {
+        console.log(`[Window second] Reading cached service status from localStorage`);
+        const ytLoggedIn = localStorage.getItem('youtube_logged_in') === 'true';
+        const fbLoggedIn = localStorage.getItem('facebook_logged_in') === 'true';
+        const igLoggedIn = localStorage.getItem('instagram_logged_in') === 'true';
+
+        appState.services.youtube.loggedIn = ytLoggedIn;
+        appState.services.facebook.loggedIn = fbLoggedIn;
+        appState.services.instagram.loggedIn = igLoggedIn;
+
+        updateServiceStatus('youtube', ytLoggedIn);
+        updateServiceStatus('facebook', fbLoggedIn);
+        updateServiceStatus('instagram', igLoggedIn);
+
+        console.log(`[Window second] Service status: YT=${ytLoggedIn}, FB=${fbLoggedIn}, IG=${igLoggedIn}`);
+
+        // Note: Second window cannot initiate detections since it doesn't have the auth webviews
+        // Detection should be triggered from main window only
+        return;
+      }
+
+      // Check YouTube status
+      const ytWebview = document.createElement('webview');
+      ytWebview.src = 'https://studio.youtube.com/';
+      ytWebview.style.display = 'none';
+      document.body.appendChild(ytWebview);
+      console.log(`[Window ${windowId}] Created YouTube status check webview`);
+
+      // Capture console messages from the webview
+      ytWebview.addEventListener('console-message', (e) => {
+        console.log(`[Window ${windowId}] [YT Webview] ${e.message}`);
+      });
+
+      // Handle YouTube Studio redirects - it redirects to channel-specific URLs
+      ytWebview.addEventListener('did-navigate', (event) => {
+        console.log(`[Window ${windowId}] YouTube Studio navigated to:`, event.url);
+      });
+
+      ytWebview.addEventListener('did-fail-load', (event) => {
+        if (event.errorCode === -3) {
+          // Aborted - this is normal for redirects, just ignore it
+          console.log(`[Window ${windowId}] YouTube Studio redirect aborted (normal behavior)`);
+          return;
+        }
+        console.error(`[Window ${windowId}] YouTube Studio failed to load:`, event);
+      });
+
+      ytWebview.addEventListener('did-finish-load', async () => {
+        try {
+          // Wait a bit for any redirects to complete
+          await new Promise(resolve => setTimeout(resolve, 2000));
+
+          const result = await ytWebview.executeJavaScript(`
             (function() {
-              // Minimalist approach - only hide specific unwanted elements
+              const url = window.location.href;
+              const html = document.body.innerHTML;
+              const isStudio = url.includes('studio.youtube.com');
+              const hasSignIn = html.includes('Sign in');
+              const hasChannel = html.includes('channel') || html.includes('Channel');
+              return { loggedIn: isStudio && hasChannel && !hasSignIn };
+            })()
+          `);
+
+          console.log(`[Window ${windowId}] YouTube login status:`, result.loggedIn);
+          appState.services.youtube.loggedIn = result.loggedIn;
+          appState.services.youtube.webview = ytWebview;
+          updateServiceStatus('youtube', result.loggedIn);
+
+          // Save to localStorage so second window can read it
+          localStorage.setItem('youtube_logged_in', result.loggedIn);
+
+          // Reinitialize YouTube panels now that we know login status
+          if (result.loggedIn) {
+            console.log(`[Window ${windowId}] YouTube logged in, initializing YouTube panels...`);
+            Object.keys(appState.panels).forEach(panelId => {
+              const panel = appState.panels[panelId];
+              if (panel.type === 'youtube-video') {
+                const loading = document.getElementById(`loading-${panelId}`);
+                if (loading) loading.classList.remove('hidden');
+                console.log(`[Window ${windowId}] Starting detection for YouTube panel ${panelId}`);
+                setTimeout(() => detectYouTubeStream(panelId), 500);
+              }
+            });
+          } else {
+            console.log(`[Window ${windowId}] YouTube NOT logged in`);
+          }
+        } catch (err) {
+          console.error(`[Window ${windowId}] YouTube status check error:`, err);
+          updateServiceStatus('youtube', false);
+        }
+      });
+      
+      // Check Facebook status
+      const fbWebview = document.createElement('webview');
+      fbWebview.src = 'https://business.facebook.com/creatorstudio/';
+      fbWebview.style.display = 'none';
+      document.body.appendChild(fbWebview);
+      
+      fbWebview.addEventListener('did-finish-load', async () => {
+        try {
+          // Check if there were redirect errors
+          if (fbWebview.getURL().includes('ERR_ABORTED') || fbWebview.getURL().includes('ERR_TOO_MANY_REDIRECTS')) {
+            throw new Error('REDIRECT_ERROR');
+          }
+          
+          const result = await fbWebview.executeJavaScript(`
+            (function() {
+              const url = window.location.href;
+              const html = document.body.innerHTML;
+              const isCreatorStudio = url.includes('business.facebook.com/creatorstudio');
+              const hasLogin = html.includes('Log Into Facebook');
+              return { loggedIn: isCreatorStudio && !hasLogin };
+            })()
+          `);
+          
+          appState.services.facebook.loggedIn = result.loggedIn;
+          appState.services.facebook.webview = fbWebview;
+          updateServiceStatus('facebook', result.loggedIn);
+        } catch (err) {
+          console.error('Facebook status check error:', err);
+          
+          if (err.message === 'REDIRECT_ERROR' || err.toString().includes('redirect')) {
+            // Clear Facebook session
+            if (fbWebview) {
+              fbWebview.clearHistory();
+              fbWebview.session.clearStorageData();
+            }
+            
+            // Show error to user
+            const fbStatus = document.getElementById('facebook-status');
+            if (fbStatus) {
+              fbStatus.textContent = 'Error: Need Page account';
+              fbStatus.className = 'service-status logged-out';
+              fbStatus.title = 'You must log in as a Facebook Page, not a personal account';
+            }
+          }
+          
+          updateServiceStatus('facebook', false);
+        }
+      });
+      
+      // Check Instagram status
+      const igWebview = document.createElement('webview');
+      igWebview.src = 'https://www.instagram.com/';
+      igWebview.style.display = 'none';
+      document.body.appendChild(igWebview);
+      
+      igWebview.addEventListener('did-finish-load', async () => {
+        try {
+          const result = await igWebview.executeJavaScript(`
+            (function() {
+              const url = window.location.href;
+              const html = document.body.innerHTML;
+              const isInstagram = url.includes('instagram.com');
+              const hasLogin = html.includes('Log In') || html.includes('Sign up');
+              return { loggedIn: isInstagram && !hasLogin };
+            })()
+          `);
+          
+          appState.services.instagram.loggedIn = result.loggedIn;
+          appState.services.instagram.webview = igWebview;
+          updateServiceStatus('instagram', result.loggedIn);
+        } catch (err) {
+          console.error('Instagram status check error:', err);
+          updateServiceStatus('instagram', false);
+        }
+      });
+    }
+
+    function updateServiceStatus(service, loggedIn) {
+      const statusEl = document.getElementById(`${service}-status`);
+      const btnEl = document.getElementById(`${service}-login-btn`);
+      
+      if (loggedIn) {
+        statusEl.textContent = 'Logged in';
+        statusEl.className = 'service-status logged-in';
+        btnEl.textContent = 'Logout';
+      } else {
+        statusEl.textContent = 'Logged out';
+        statusEl.className = 'service-status logged-out';
+        btnEl.textContent = 'Login';
+      }
+    }
+
+    function handleYouTubeAuth() {
+      if (appState.services.youtube.loggedIn) {
+        // Logout
+        if (appState.services.youtube.webview) {
+          appState.services.youtube.webview.clearHistory();
+          appState.services.youtube.webview.src = 'https://accounts.google.com/Logout';
+          setTimeout(() => {
+            appState.services.youtube.loggedIn = false;
+            updateServiceStatus('youtube', false);
+          }, 1000);
+        }
+      } else {
+        // Login
+        openLoginModal('youtube', 'https://accounts.google.com/');
+      }
+    }
+
+    function handleFacebookAuth() {
+      if (appState.services.facebook.loggedIn) {
+        // Logout
+        if (appState.services.facebook.webview) {
+          appState.services.facebook.webview.clearHistory();
+          appState.services.facebook.webview.src = 'https://www.facebook.com/logout.php';
+          setTimeout(() => {
+            appState.services.facebook.loggedIn = false;
+            updateServiceStatus('facebook', false);
+          }, 1000);
+        }
+      } else {
+        // Login
+        openLoginModal('facebook', 'https://www.facebook.com/login/');
+      }
+    }
+
+    function handleInstagramAuth() {
+      if (appState.services.instagram.loggedIn) {
+        // Logout
+        if (appState.services.instagram.webview) {
+          appState.services.instagram.webview.clearHistory();
+          appState.services.instagram.webview.src = 'https://www.instagram.com/accounts/logout/';
+          setTimeout(() => {
+            appState.services.instagram.loggedIn = false;
+            updateServiceStatus('instagram', false);
+          }, 1000);
+        }
+      } else {
+        // Login
+        openLoginModal('instagram', 'https://www.instagram.com/accounts/login/');
+      }
+    }
+
+    // Login modal
+    function openLoginModal(service, url) {
+      const modal = document.getElementById('login-modal');
+      const title = document.getElementById('login-modal-title');
+      const webview = document.getElementById('login-webview');
+      
+      title.textContent = `Login to ${service.charAt(0).toUpperCase() + service.slice(1)}`;
+      webview.src = url;
+      modal.classList.add('show');
+      
+      // Monitor for successful login
+      webview.addEventListener('did-finish-load', function checkLogin() {
+        setTimeout(async () => {
+          try {
+            let result;
+            if (service === 'youtube') {
+              result = await webview.executeJavaScript(`
+                (function() {
+                  const url = window.location.href;
+                  return { success: url.includes('myaccount.google.com') || url.includes('studio.youtube.com') };
+                })()
+              `);
+            } else if (service === 'instagram') {
+              result = await webview.executeJavaScript(`
+                (function() {
+                  const url = window.location.href;
+                  return { success: url.includes('instagram.com') && !url.includes('/accounts/login') };
+                })()
+              `);
+            } else {
+              result = await webview.executeJavaScript(`
+                (function() {
+                  const url = window.location.href;
+                  return { success: !url.includes('login') && (url.includes('facebook.com') || url.includes('business.facebook.com')) };
+                })()
+              `);
+            }
+            
+            if (result.success) {
+              appState.services[service].loggedIn = true;
+              updateServiceStatus(service, true);
+              
+              // Update the background webview
+              if (appState.services[service].webview) {
+                if (service === 'youtube') {
+                  appState.services[service].webview.src = 'https://studio.youtube.com/';
+                } else if (service === 'facebook') {
+                  appState.services[service].webview.src = 'https://business.facebook.com/creatorstudio/';
+                } else if (service === 'instagram') {
+                  appState.services[service].webview.src = 'https://www.instagram.com/';
+                }
+              }
+            }
+          } catch (err) {
+            console.error('Login check error:', err);
+          }
+        }, 1000);
+      });
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('show');
+      document.getElementById('login-webview').src = '';
+    }
+
+    // YouTube stream detection
+    async function detectYouTubeStream(panelId) {
+      const panel = appState.panels[panelId];
+      if (!appState.services.youtube.webview) {
+        console.log(`[YT Panel ${panelId}] No YouTube webview available`);
+        return;
+      }
+
+      console.log(`[YT Panel ${panelId}] Starting detection...`);
+
+      // Clear any existing refresh timer and countdown interval
+      clearPanelTimers(panelId);
+
+      const webview = appState.services.youtube.webview;
+      const statusText = document.getElementById(`status-text-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+
+      if (statusText) statusText.textContent = 'Detecting...';
+      if (loading) loading.classList.remove('hidden');
+      showBanner(panelId, 'Searching for livestream...', 'info');
+
+      // Load YouTube Studio - it will auto-redirect to the channel-specific URL
+      console.log(`[YT Panel ${panelId}] Loading YouTube Studio...`);
+      webview.src = 'https://studio.youtube.com/';
+
+      let hasNavigated = false;
+
+      const checkForStream = async () => {
+        try {
+          // Wait longer for YouTube Studio to fully load and render
+          console.log(`[YT Panel ${panelId}] Waiting 5 seconds for page to fully load...`);
+          await new Promise(resolve => setTimeout(resolve, 5000));
+
+          const result = await webview.executeJavaScript(`
+            (function() {
+              try {
+                let videoId = null;
+                let isLive = false;
+
+                console.log('=== YouTube Detection Start ===');
+                console.log('URL:', window.location.href);
+                console.log('Title:', document.title);
+                console.log('Body HTML length:', document.body.innerHTML.length);
+
+                // Check if page has loaded content
+                const allLinks = document.querySelectorAll('a');
+                console.log('Total links on page:', allLinks.length);
+
+                // Method 1: Look for video links
+                const videoLinks = Array.from(document.querySelectorAll('a[href*="/video/"]'));
+                console.log('Video links found:', videoLinks.length);
+
+                if (videoLinks.length > 0) {
+                  for (let i = 0; i < videoLinks.length; i++) {
+                    const link = videoLinks[i];
+                    const match = link.href.match(/\\/video\\/([a-zA-Z0-9_-]{11})/);
+                    if (match) {
+                      const vid = match[1];
+                      const text = (link.textContent + ' ' + (link.getAttribute('aria-label') || '')).toLowerCase();
+
+                      // Check if this link indicates a live stream
+                      const hasLiveIndicator = text.includes('live') ||
+                                              text.includes('streaming') ||
+                                              text.includes('started streaming');
+
+                      console.log(\`Video \${i}: \${vid}, text: "\${text.substring(0, 100)}...", isLive: \${hasLiveIndicator}\`);
+
+                      if (hasLiveIndicator) {
+                        videoId = vid;
+                        isLive = true;
+                        console.log('✓ Found LIVE stream:', videoId);
+                        break;
+                      } else if (!videoId) {
+                        // Keep first video as fallback
+                        videoId = vid;
+                        console.log('✓ Keeping as fallback:', videoId);
+                      }
+                    }
+                  }
+                }
+
+                // Method 2: Check page scripts/data (fallback)
+                if (!videoId) {
+                  console.log('No video ID from links, checking scripts...');
+                  const scripts = Array.from(document.querySelectorAll('script'));
+                  console.log('Script tags found:', scripts.length);
+
+                  for (const script of scripts) {
+                    const content = script.textContent;
+                    if (content.includes('videoId')) {
+                      const match = content.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+                      if (match) {
+                        videoId = match[1];
+                        isLive = content.includes('"isLive":true') ||
+                                 content.includes('"isLiveNow":true');
+                        console.log('✓ Found in script:', videoId, 'isLive:', isLive);
+                        break;
+                      }
+                    }
+                  }
+                }
+
+                // Method 3: Try to find video IDs in the page HTML
+                // YouTube video IDs are exactly 11 characters: a-z, A-Z, 0-9, _ and -
+                // But we need to exclude common false positives like UI element IDs
+                if (!videoId) {
+                  console.log('Checking entire page HTML for video IDs...');
+                  const pageHTML = document.body.innerHTML;
+                  // Look for /video/ patterns specifically
+                  const videoPathMatches = pageHTML.match(/\\/video\\/([a-zA-Z0-9_-]{11})/g);
+                  if (videoPathMatches && videoPathMatches.length > 0) {
+                    console.log('Found /video/ patterns in HTML:', videoPathMatches.length);
+                    const uniqueIds = new Set();
+                    for (const match of videoPathMatches) {
+                      const id = match.replace('/video/', '');
+                      uniqueIds.add(id);
+                    }
+                    console.log('Unique video IDs found:', Array.from(uniqueIds));
+
+                    // Check if any of these IDs appear near "live" or "streaming" keywords
+                    for (const potentialId of uniqueIds) {
+                      const index = pageHTML.indexOf(potentialId);
+                      if (index !== -1) {
+                        const start = Math.max(0, index - 300);
+                        const end = Math.min(pageHTML.length, index + 300);
+                        const context = pageHTML.substring(start, end).toLowerCase();
+                        if (context.includes('live') || context.includes('streaming')) {
+                          videoId = potentialId;
+                          isLive = true;
+                          console.log('✓ Found video ID near live indicator:', videoId);
+                          break;
+                        }
+                      }
+                    }
+                    // If still no video, use the first one
+                    if (!videoId && uniqueIds.size > 0) {
+                      videoId = Array.from(uniqueIds)[0];
+                      console.log('✓ Using first video ID from /video/ paths:', videoId);
+                    }
+                  }
+                }
+
+                // Method 4: Navigate to videos page if on dashboard and no live stream found
+                if (window.location.href.includes('/channel/') && !window.location.href.includes('/videos')) {
+                  // We're on the dashboard - it doesn't show all videos, especially live ones
+                  const channelMatch = window.location.href.match(/\\/channel\\/([^\\/\\?]+)/);
+                  if (channelMatch) {
+                    const channelId = channelMatch[1];
+                    console.log('On dashboard page, navigating to videos page for better detection');
+                    console.log('Channel ID:', channelId);
+                    return { needsNavigation: true, navigateTo: \`https://studio.youtube.com/channel/\${channelId}/videos\` };
+                  }
+                }
+
+                console.log('=== Detection Complete ===');
+                console.log('Final result:', { videoId, isLive });
+                return { videoId, isLive, found: !!videoId };
+              } catch (e) {
+                console.error('!!! Detection error:', e.toString());
+                return { error: e.message, found: false };
+              }
+            })()
+          `);
+
+          console.log(`[YT Panel ${panelId}] Detection result:`, result);
+
+          // Handle navigation request
+          if (result.needsNavigation && result.navigateTo && !hasNavigated) {
+            console.log(`[YT Panel ${panelId}] Need to navigate to: ${result.navigateTo}`);
+            hasNavigated = true;
+            webview.src = result.navigateTo;
+            // Re-register the event handler for when the new page loads
+            webview.addEventListener('did-finish-load', checkForStream, { once: true });
+            return;
+          }
+
+          if (result.found && result.videoId) {
+            // Only load if it's a different video or if status changed
+            const shouldUpdate = !panel.videoId ||
+                                panel.videoId !== result.videoId ||
+                                (!panel.isLive && result.isLive);
+
+            console.log(`[YT Panel ${panelId}] Should update:`, shouldUpdate, {
+              currentVideoId: panel.videoId,
+              newVideoId: result.videoId,
+              currentIsLive: panel.isLive,
+              newIsLive: result.isLive
+            });
+
+            if (shouldUpdate) {
+              panel.videoId = result.videoId;
+              panel.isLive = result.isLive;
+              console.log(`[YT Panel ${panelId}] Loading stream:`, result.videoId, 'isLive:', result.isLive);
+              loadYouTubeStream(panelId, result.videoId, result.isLive);
+            } else {
+              // Same video, just update status
+              console.log(`[YT Panel ${panelId}] Same video, not reloading`);
+              // Update the live status in panel data
+              panel.isLive = result.isLive;
+              if (loading) loading.classList.add('hidden');
+              if (statusText) {
+                statusText.textContent = result.isLive ? 'LIVE' : 'Recent Stream';
+              }
+              const statusIndicator = document.getElementById(`status-${panelId}`);
+              if (statusIndicator) {
+                statusIndicator.className = result.isLive ? 'status-indicator live' : 'status-indicator offline';
+              }
+              hideBanner(panelId);
+            }
+
+            // If not live, keep checking
+            if (!result.isLive) {
+              console.log(`[YT Panel ${panelId}] Not live, scheduling refresh in 15s`);
+              showBanner(panelId, 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
+              scheduleRefresh(panelId, 'youtube');
+            } else {
+              console.log(`[YT Panel ${panelId}] Stream is LIVE, not scheduling refresh`);
+              // Make sure banner and loading are hidden for live streams
+              hideBanner(panelId);
+              if (loading) loading.classList.add('hidden');
+            }
+          } else {
+            console.log(`[YT Panel ${panelId}] No stream found, scheduling refresh in 15s`);
+            if (statusText) statusText.textContent = 'No stream found';
+            if (loading) loading.classList.add('hidden');
+            showBanner(panelId, 'No livestream found. Will retry in 15 seconds...', 'info');
+            scheduleRefresh(panelId, 'youtube');
+          }
+        } catch (error) {
+          console.error('YouTube detection error:', error);
+          if (statusText) statusText.textContent = 'Detection failed';
+          if (loading) loading.classList.add('hidden');
+          showBanner(panelId, 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
+          scheduleRefresh(panelId, 'youtube');
+        }
+      };
+
+      webview.addEventListener('did-finish-load', checkForStream, { once: true });
+    }
+
+    function loadYouTubeStream(panelId, videoId, isLive) {
+      console.log(`[YT Panel ${panelId}] loadYouTubeStream called - videoId: ${videoId}, isLive: ${isLive}`);
+      const panel = appState.panels[panelId];
+      const webview = document.getElementById(`webview-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+      const statusIndicator = document.getElementById(`status-${panelId}`);
+      const statusText = document.getElementById(`status-text-${panelId}`);
+
+      hideBanner(panelId);
+
+      console.log(`[YT Panel ${panelId}] Loading video URL: https://www.youtube.com/watch?v=${videoId}`);
+      webview.src = `https://www.youtube.com/watch?v=${videoId}`;
+
+      const onVideoLoad = () => {
+        console.log(`[YT Panel ${panelId}] Video webview finished loading`);
+        setTimeout(() => {
+          console.log(`[YT Panel ${panelId}] Injecting CSS to hide YouTube UI`);
+          webview.executeJavaScript(`
+            (function() {
               const style = document.createElement('style');
               style.textContent = \`
-                /* Hide only the UI we don't want */
                 ytd-masthead,
                 #masthead-container,
                 #related,
@@ -574,79 +2460,99 @@
                 #comments {
                   display: none !important;
                 }
-                
                 body {
                   background: #000 !important;
                 }
               \`;
               document.head.appendChild(style);
-              
-              return 'Video styled';
             })()
-          `).catch(err => console.error('Video error:', err));
-        }, 2000);
-      };
-      
-      elements.ytVideo.addEventListener('did-finish-load', onVideoLoad, { once: true });
-      
-      elements.ytVideoStatus.textContent = isLive ? 'LIVE' : 'Recent Stream';
-      elements.ytStatus.className = isLive ? 'status-indicator live' : 'status-indicator offline';
-      
-      // Load chat and fix the iframe inside shadow DOM
-      elements.ytChat.src = `https://www.youtube.com/live_chat?is_popout=1&v=${videoId}`;
-      
-      const onChatLoad = () => {
-        // Access the iframe through the webview's shadow root
-        setTimeout(() => {
-          try {
-            const shadowRoot = elements.ytChat.shadowRoot;
+          `).catch(err => console.error(`[YT Panel ${panelId}] Video CSS error:`, err));
+
+          // Fix video iframe height
+          setTimeout(() => {
+            const shadowRoot = webview.shadowRoot;
             if (shadowRoot) {
               const iframe = shadowRoot.querySelector('iframe');
               if (iframe) {
                 iframe.style.height = '100%';
-                console.log('Set iframe height to 100% via shadow root');
-              } else {
-                console.log('No iframe found in shadow root');
+                console.log(`[YT Panel ${panelId}] Set video iframe height to 100%`);
               }
-            } else {
-              console.log('No shadow root found on webview');
             }
-          } catch (err) {
-            console.error('Error accessing shadow root:', err);
-          }
+          }, 1000);
         }, 2000);
       };
-      
-      elements.ytChat.addEventListener('did-finish-load', onChatLoad, { once: true });
-      elements.ytChat.style.display = 'block';
-      elements.ytChatBanner.classList.remove('show');
-      
-      elements.ytChatStatus.textContent = isLive ? 'Live Chat' : 'Replay Chat';
-      
-      if (!isLive) {
-        showBanner('youtube', 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
-        scheduleRefresh('youtube');
+
+      webview.addEventListener('did-finish-load', onVideoLoad, { once: true });
+
+      console.log(`[YT Panel ${panelId}] Hiding loading modal and showing webview`);
+      if (loading) {
+        loading.classList.add('hidden');
+        console.log(`[YT Panel ${panelId}] Loading hidden`);
       }
+      webview.style.display = 'block';
+      console.log(`[YT Panel ${panelId}] Webview display set to block`);
+
+      if (statusIndicator) statusIndicator.className = isLive ? 'status-indicator live' : 'status-indicator offline';
+      if (statusText) statusText.textContent = isLive ? 'LIVE' : 'Recent Stream';
+
+      // Load chat in a separate panel if configured
+      loadYouTubeChatInPanels(videoId, isLive);
+
+      // Don't schedule refresh here - it's handled in detectYouTubeStream
+      saveState();
+    }
+
+    function loadYouTubeChatInPanels(videoId, isLive) {
+      Object.keys(appState.panels).forEach(panelId => {
+        const panel = appState.panels[panelId];
+        if (panel.type === 'youtube-chat') {
+          const webview = document.getElementById(`webview-${panelId}`);
+          const loading = document.getElementById(`loading-${panelId}`);
+          const banner = document.getElementById(`banner-${panelId}`);
+          const statusText = document.getElementById(`status-text-${panelId}`);
+          
+          webview.src = `https://www.youtube.com/live_chat?is_popout=1&v=${videoId}`;
+          
+          const onChatLoad = () => {
+            setTimeout(() => {
+              const shadowRoot = webview.shadowRoot;
+              if (shadowRoot) {
+                const iframe = shadowRoot.querySelector('iframe');
+                if (iframe) {
+                  iframe.style.height = '100%';
+                }
+              }
+            }, 2000);
+          };
+          
+          webview.addEventListener('did-finish-load', onChatLoad, { once: true });
+          
+          loading.classList.add('hidden');
+          banner.classList.remove('show');
+          webview.style.display = 'block';
+          statusText.textContent = isLive ? 'Live Chat' : 'Replay Chat';
+        }
+      });
     }
 
     // Facebook stream detection
-    async function detectFacebookStream() {
-      if (state.facebook.detecting) return;
+    async function detectFacebookStream(panelId) {
+      const panel = appState.panels[panelId];
+      if (!appState.services.facebook.webview) return;
+
+      // Clear any existing refresh timer and countdown interval
+      clearPanelTimers(panelId);
+
+      const webview = appState.services.facebook.webview;
+      const statusText = document.getElementById(`status-text-${panelId}`);
+
+      statusText.textContent = 'Detecting...';
+      showBanner(panelId, 'Searching for livestream...', 'info');
       
-      state.facebook.detecting = true;
-      elements.fbDetectBtn.disabled = true;
-      elements.fbVideoStatus.textContent = 'Detecting...';
-      showBanner('facebook', 'Searching for active or recent livestream...', 'info');
-
-      if (state.autoRefreshTimers.facebook) {
-        clearTimeout(state.autoRefreshTimers.facebook);
-        state.autoRefreshTimers.facebook = null;
-      }
-
       try {
         await new Promise(resolve => setTimeout(resolve, 2000));
-
-        const result = await elements.fbVideo.executeJavaScript(`
+        
+        const result = await webview.executeJavaScript(`
           (function() {
             try {
               let videoId = null;
@@ -676,110 +2582,131 @@
                 }
               }
               
-              return { 
-                videoId, 
-                isLive, 
-                found: !!videoId
-              };
+              return { videoId, isLive, found: !!videoId };
             } catch (e) {
               return { error: e.message, found: false };
             }
           })()
         `);
-
+        
         if (result.found && result.videoId) {
-          state.facebook.videoId = result.videoId;
-          state.facebook.isLive = result.isLive;
-          loadFacebookStream(result.videoId, result.isLive);
+          panel.videoId = result.videoId;
+          panel.isLive = result.isLive;
+          loadFacebookStream(panelId, result.videoId, result.isLive);
         } else {
-          elements.fbVideoStatus.textContent = 'No stream found';
-          showBanner('facebook', 'No livestream found. Will retry in 15 seconds...', 'info');
-          scheduleRefresh('facebook');
+          statusText.textContent = 'No stream found';
+          showBanner(panelId, 'No livestream found. Will retry in 15 seconds...', 'info');
+          scheduleRefresh(panelId, 'facebook');
         }
       } catch (error) {
         console.error('Facebook detection error:', error);
-        elements.fbVideoStatus.textContent = 'Detection failed';
-        showBanner('facebook', 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
-        scheduleRefresh('facebook');
+        statusText.textContent = 'Detection failed';
+        showBanner(panelId, 'Failed to detect livestream. Will retry in 15 seconds...', 'error');
+        scheduleRefresh(panelId, 'facebook');
       }
-      
-      state.facebook.detecting = false;
-      elements.fbDetectBtn.disabled = false;
     }
 
-    function loadFacebookStream(videoId, isLive) {
-      hideBanner('facebook');
+    function loadFacebookStream(panelId, videoId, isLive) {
+      const panel = appState.panels[panelId];
+      const webview = document.getElementById(`webview-${panelId}`);
+      const loading = document.getElementById(`loading-${panelId}`);
+      const statusIndicator = document.getElementById(`status-${panelId}`);
+      const statusText = document.getElementById(`status-text-${panelId}`);
       
-      elements.fbVideo.src = `https://www.facebook.com/watch/?v=${videoId}`;
-      elements.fbChat.src = `https://www.facebook.com/watch/?v=${videoId}`;
-      elements.fbChat.style.display = 'block';
-      elements.fbChatBanner.classList.remove('show');
+      hideBanner(panelId);
       
-      elements.fbStatus.className = isLive ? 'status-indicator live' : 'status-indicator offline';
-      elements.fbVideoStatus.textContent = isLive ? 'LIVE' : 'Recent Stream';
-      elements.fbChatStatus.textContent = 'Comments';
+      webview.src = `https://www.facebook.com/watch/?v=${videoId}`;
+      
+      loading.classList.add('hidden');
+      webview.style.display = 'block';
+      
+      statusIndicator.className = isLive ? 'status-indicator live' : 'status-indicator offline';
+      statusText.textContent = isLive ? 'LIVE' : 'Recent Stream';
+      
+      // Load comments in separate panel
+      loadFacebookChatInPanels(videoId, isLive);
       
       if (!isLive) {
-        showBanner('facebook', 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
-        scheduleRefresh('facebook');
+        showBanner(panelId, 'Showing recent stream. Will check for live stream in 15 seconds...', 'info');
+        scheduleRefresh(panelId, 'facebook');
       }
     }
 
-    // Scheduling
-    function scheduleRefresh(platform) {
-      const timerKey = platform;
-      let countdown = state.autoRefreshInterval / 1000;
-      
+    function loadFacebookChatInPanels(videoId, isLive) {
+      Object.keys(appState.panels).forEach(panelId => {
+        const panel = appState.panels[panelId];
+        if (panel.type === 'facebook-chat') {
+          const webview = document.getElementById(`webview-${panelId}`);
+          const loading = document.getElementById(`loading-${panelId}`);
+          const banner = document.getElementById(`banner-${panelId}`);
+          const statusText = document.getElementById(`status-text-${panelId}`);
+          
+          webview.src = `https://www.facebook.com/watch/?v=${videoId}`;
+          
+          loading.classList.add('hidden');
+          banner.classList.remove('show');
+          webview.style.display = 'block';
+          statusText.textContent = 'Comments';
+        }
+      });
+    }
+
+    // Utility functions
+    function showBanner(panelId, message, type = 'info') {
+      const banner = document.getElementById(`banner-${panelId}`);
+      banner.textContent = message;
+      banner.className = `banner-message ${type} show`;
+    }
+
+    function hideBanner(panelId) {
+      const banner = document.getElementById(`banner-${panelId}`);
+      banner.classList.remove('show');
+    }
+
+    function scheduleRefresh(panelId, service) {
+      const panelKey = getPanelKey(panelId);
+
+      console.log(`[${service.toUpperCase()} Panel ${panelId}] Scheduling refresh in 15s (key: ${panelKey})`);
+
+      // Clear any existing timers/intervals for this panel
+      clearPanelTimers(panelId);
+
+      let countdown = 15;
+
       const updateCountdown = () => {
         if (countdown > 0) {
-          const message = `No livestream found. Retrying in ${countdown}s...`;
-          showBanner(platform, message, 'info');
+          showBanner(panelId, `No livestream found. Retrying in ${countdown}s...`, 'info');
           countdown--;
-          if (countdown >= 0) {
-            setTimeout(updateCountdown, 1000);
+        } else {
+          if (appState.countdownIntervals[panelKey]) {
+            clearInterval(appState.countdownIntervals[panelKey]);
+            delete appState.countdownIntervals[panelKey];
           }
         }
       };
+
+      // Update immediately, then every second
       updateCountdown();
-      
-      state.autoRefreshTimers[timerKey] = setTimeout(() => {
-        if (platform === 'youtube') {
-          detectYouTubeStream();
-        } else {
-          detectFacebookStream();
+      appState.countdownIntervals[panelKey] = setInterval(updateCountdown, 1000);
+
+      // Schedule the actual refresh
+      appState.autoRefreshTimers[panelKey] = setTimeout(() => {
+        if (appState.countdownIntervals[panelKey]) {
+          clearInterval(appState.countdownIntervals[panelKey]);
+          delete appState.countdownIntervals[panelKey];
         }
-      }, state.autoRefreshInterval);
+        if (service === 'youtube') {
+          detectYouTubeStream(panelId);
+        } else if (service === 'facebook') {
+          detectFacebookStream(panelId);
+        } else if (service === 'instagram') {
+          detectInstagramStream(panelId);
+        }
+      }, 15000);
     }
 
-    // Initialize when pages load
-    elements.ytVideo.addEventListener('did-finish-load', () => {
-      if (!state.youtube.initialized) {
-        setTimeout(checkYouTubeLogin, 1000);
-      }
-    });
-
-    elements.fbVideo.addEventListener('did-finish-load', () => {
-      if (!state.facebook.initialized) {
-        setTimeout(checkFacebookLogin, 1000);
-      }
-    });
-
-    // Console logging
-    elements.ytVideo.addEventListener('console-message', (e) => {
-      console.log('YT Video:', e.message);
-    });
-
-    elements.fbVideo.addEventListener('console-message', (e) => {
-      console.log('FB Video:', e.message);
-    });
-
-    elements.ytChat.addEventListener('console-message', (e) => {
-      console.log('YT Chat:', e.message);
-    });
-
-    elements.fbChat.addEventListener('console-message', (e) => {
-      console.log('FB Chat:', e.message);
-    });
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initializeApp);
   </script>
 </body>
 </html>
